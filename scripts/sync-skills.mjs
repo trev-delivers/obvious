@@ -32,6 +32,7 @@ export const SKILLS = [
   "design-critique",
   "ux-writing",
   "site-review",
+  "no-slop",
 ];
 
 const REPO = process.env.DS_REPO ?? "https://github.com/trev-delivers/obvious.git";

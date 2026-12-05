@@ -212,6 +212,25 @@ node .claude/skills/site-review/scripts/site-scan.mjs ../designedbytrev --url ht
 It exits 1 on anything Critical or High. Against a live site it only makes a
 handful of GET requests and DNS lookups: no forms, no sign-in, no attacks.
 
+## Not looking AI-made
+
+I don't want anything I build accused of being AI slop, at work or at home.
+The `no-slop` skill is what I found when I went looking at why generated
+design all looks the same: the defaults a model reaches for when nobody has
+decided anything (purple gradients, eyebrows, pills, icon tiles, fade-up on
+everything, fake dashboards, Jane Doe at Acme). It covers what to do instead,
+with sources, and it isn't tied to obvious, so it works in any project. It
+syncs into apps with the other skills.
+
+Its script flags the mechanical ones:
+
+```sh
+node .claude/skills/no-slop/scripts/check-slop.mjs src/ index.html
+```
+
+It exits 1 if it finds anything. Mark anything kept on purpose with a
+`slop-ok` comment and the reason.
+
 ## Components
 
 These are my own, written on the tokens. They used to be the portfolio's
