@@ -64,12 +64,27 @@ test("`side` makes a drawer on bigger screens, on the phone sheet's timing", () 
   assert.match(css, /\.ob-sheet\.is-side \.ob-sheet-panel/);
   assert.match(css, /--ob-sheet-side-width, 420px/);
   /* Outside the 640px query there's no is-side rule, so on a phone it stays a bottom sheet. */
-  const outside = css.replace(/@media \(min-width: 640px\) \{(?:[^{}]|\{[^{}]*\})*\}/g, "");
+  /* Less motion has its own is-side rule, which only stops the drawer moving. */
+  const outside = css.replace(/@media \((?:min-width: 640px|prefers-reduced-motion: reduce)\) \{(?:[^{}]|\{[^{}]*\})*\}/g, "");
   assert.doesNotMatch(outside, /is-side/);
 });
 
-test("reduced motion still stops every sheet transition", () => {
-  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.ob-sheet-shade, \.ob-sheet-panel \{ transition: none !important; \} \}/);
+test("with less motion the sheet only fades, and still follows a drag", () => {
+  const block = css.match(/@media \(prefers-reduced-motion: reduce\) \{((?:[^{}]|\{[^{}]*\})*)\}/)?.[1] ?? "";
+  assert.match(block, /\.ob-sheet-shade \{ transition: opacity var\(--ob-sheet-fade-dur\) linear !important; \}/);
+  assert.match(block, /transform: none; scale: none; translate: none; opacity: 0;/);
+  assert.match(block, /\.ob-sheet\.is-dragging \.ob-sheet-panel \{ transition: none !important; \}/);
+  /* The fade is the one transition left; nothing slides or scales. */
+  assert.doesNotMatch(block, /transition:[^;]*transform/);
+  assert.match(tsx, /reduced\(\) \? readMs\("--ob-sheet-fade-dur", 150\)/);
+});
+
+test("the sheet says when it has stopped moving, and when it starts to close", () => {
+  assert.match(tsx, /export const SHEET_SETTLED = "ob-sheet-settled"/);
+  assert.match(tsx, /export const SHEET_CLOSING = "ob-sheet-closing"/);
+  assert.match(tsx, /p\.setAttribute\("data-settled", ""\)/);
+  /* A hidden tab never runs the transition, so a backstop settles it a little after it would have ended. */
+  assert.match(tsx, /backstop = window\.setTimeout/);
 });
 
 test("the built registry item has the current source", () => {

@@ -12,6 +12,11 @@ type Open = { close: Close; root: HTMLElement };
 const stack: Open[] = [];
 
 const phone = () => window.matchMedia("(max-width: 639px)").matches;
+const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Sent on the panel (.ob-sheet-panel): once the open has stopped moving, and as the close starts. */
+export const SHEET_SETTLED = "ob-sheet-settled";
+export const SHEET_CLOSING = "ob-sheet-closing";
 
 const FOCUSABLE = [
   "a[href]",
@@ -97,8 +102,10 @@ export default function Sheet({
     const r = root.current;
     p?.classList.remove("is-open");
     p?.classList.add("is-closing");
+    p?.removeAttribute("data-settled");
+    p?.dispatchEvent(new CustomEvent(SHEET_CLOSING));
     r?.removeAttribute("data-open");
-    const ms = phone() || side ? readMs("--ob-sheet-close-dur", 350) : readMs("--ob-dialog-close-dur", 160);
+    const ms = reduced() ? readMs("--ob-sheet-fade-dur", 150) : phone() || side ? readMs("--ob-sheet-close-dur", 350) : readMs("--ob-dialog-close-dur", 160);
     window.setTimeout(() => {
       done.current();
       after?.();
@@ -109,13 +116,31 @@ export default function Sheet({
 
   useEffect(() => setMounted(true), []);
 
-  /* Enter: paint the resting pose, then open. */
+  /* Enter: paint the resting pose, then open. Once the open has finished moving, the panel gets data-settled and
+     sends SHEET_SETTLED, so anything heavy inside (the key card) can wait until the sheet is still. */
   useLayoutEffect(() => {
     if (!mounted) return;
     const p = panel.current!;
     void p.offsetWidth;
     p.classList.add("is-open");
     root.current!.setAttribute("data-open", "true");
+    let settled = false;
+    const settle = () => {
+      if (settled || closing.current) return;
+      settled = true;
+      p.setAttribute("data-settled", "");
+      p.dispatchEvent(new CustomEvent(SHEET_SETTLED));
+    };
+    const onEnd = (e: TransitionEvent) => void (e.target === p && settle());
+    p.addEventListener("transitionend", onEnd);
+    p.addEventListener("transitioncancel", onEnd);
+    /* In case the transition never runs (a hidden tab), a little after it would have ended. A slow phone can start
+       it late, so if it's still going then, transitionend has it. */
+    const slides = phone() || root.current!.classList.contains("is-side");
+    const openMs = reduced() ? readMs("--ob-sheet-fade-dur", 150) : slides ? readMs("--ob-sheet-open-dur", 400) : readMs("--ob-dialog-open-dur", 240);
+    const backstop = window.setTimeout(() => {
+      if (!p.getAnimations?.().some((a) => a.playState === "running")) settle();
+    }, openMs + 120);
     const prev = document.activeElement as HTMLElement | null;
 
     const mine: Open = { close: (after) => closeRef.current(after), root: root.current! };
@@ -128,6 +153,9 @@ export default function Sheet({
     if (!p.contains(document.activeElement)) (tabbables(p)[0] ?? p).focus({ preventScroll: true });
     sync();
     return () => {
+      p.removeEventListener("transitionend", onEnd);
+      p.removeEventListener("transitioncancel", onEnd);
+      window.clearTimeout(backstop);
       stack.splice(stack.indexOf(mine), 1);
       if (!stack.length) document.documentElement.classList.remove("ob-sheet-lock");
       sync();
