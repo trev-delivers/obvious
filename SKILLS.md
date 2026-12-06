@@ -55,6 +55,8 @@ These only make sense in their own project, so they stay there and don't sync.
 | `shopping-basket-builder` | MorrisOS | The weekly supermarket shop for our house, stopping before payment |
 | `household-inventory-check` | MorrisOS | What's already in the cupboards, so it isn't bought again |
 | `write-like-brookwood-news` | brookwood-village | The village newsletter's voice, for every word on that site |
+| `the-update` | ground-frames-register | Bringing Geoff's saved changes into the workbook, checking them and putting them live |
+| `chase-a-date` | ground-frames-register | Finding closing dates still given as DTBC, as quoted leads in the Research tab, never in the workbook |
 
 `transitions-dev` and `transitions-polish` in MorrisOS are from transitions.dev, not mine. They
 stay in that app.
