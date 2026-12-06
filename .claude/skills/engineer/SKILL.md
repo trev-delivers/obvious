@@ -47,7 +47,8 @@ and that's how things rot. So, every time you work in a repo:
 - **ds/ and the skills are current.** Run `node scripts/sync-ds.mjs` and
   `node scripts/sync-skills.mjs`, commit the result, and say so in the
   report. If the app is pinned to an older obvious on purpose, leave the
-  pin and say why it's there.
+  pin and say why it's there. A repo with `.claude/no-shared-skills` (a
+  public site, like eye-for-type) takes ds/ but never the skills.
 - **The shared scripts are obvious's.** `scripts/audit-ds.mjs`,
   `sync-ds.mjs` and `sync-skills.mjs` match obvious byte for byte. Never
   edit an app's copy; change obvious and copy it over.

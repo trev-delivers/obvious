@@ -59,6 +59,12 @@ These only make sense in their own project, so they stay there and don't sync.
 `transitions-dev` and `transitions-polish` in MorrisOS are from transitions.dev, not mine. They
 stay in that app.
 
+## Repos that take none
+
+eye-for-type is public, so it takes ds/ but none of the skills. A file at
+`.claude/no-shared-skills` says so: the sync does nothing there and the checks
+don't ask for the skills.
+
 ## Adding or changing one
 
 - A skill every app could use goes here in `.claude/skills/`, gets added to `SKILLS` in
