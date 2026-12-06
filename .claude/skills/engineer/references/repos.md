@@ -144,7 +144,12 @@ yet; work merges into `claude/condiment-gallery-setup-tspvdf`.
 How many hours daylight saving has taken from you. React and Vite. Theme
 `dissonance`.
 
-- **Ships:** PR to `main`, CI, Vercel.
+Offline since 6 Dec 2026: Trev didn't want it public, so the Vercel project
+is paused and the address gives a 503. The code stays on GitHub, and
+merging still builds, but nothing is served until the project is unpaused.
+Don't unpause it without Trev asking.
+
+- **Ships:** PR to `main`, CI, Vercel (paused, see above).
 - **Checks:** `npm run check`: lint, vitest, `dst:check`, build, `ds:check`,
   `skills:check`, audit (`--max 7`), Playwright. Run it on the Node in
   `.nvmrc`: a newer Node has a newer tz database and the table test fails.
@@ -238,6 +243,8 @@ Trev's first pixel-art brawler with minigames. Same stack as holy-pixels.
   build, smoke test. No ds/: it takes the skills only.
 - **Danger zones:** achievement IDs (use the `RENAMED` map, never delete);
   save versions; surprises in branch names.
+- **Switched off:** the Stitch button for embroidery files, since 6 Dec 2026.
+  The code is all still there behind `STITCH` in `src/ui/flow.ts`.
 - **Open issues:**
   1. No control remapping (plan: one `KEYMAP`, then a Keys setting).
   2. About 1.3 MB of WAVs still preload.
