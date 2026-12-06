@@ -68,6 +68,8 @@ function differences(from, to) {
 const self = isObvious(repo);
 const pkg = existsSync(join(repo, "package.json")) ? JSON.parse(readFileSync(join(repo, "package.json"), "utf8")) : null;
 const usesObvious = self || existsSync(join(repo, "ds")) || Boolean(pkg?.dependencies?.obvious || pkg?.devDependencies?.obvious);
+/* .claude/no-shared-skills: a public repo that takes ds/ but never the skills. */
+const noSkills = !self && existsSync(join(repo, ".claude", "no-shared-skills"));
 
 /* ---- the synced copies -------------------------------------------------- */
 
@@ -83,6 +85,7 @@ if (self) {
     add(diff.length ? "FAIL" : "ok", "copies", diff.length ? "ds/ differs from obvious's dist/. Run node scripts/sync-ds.mjs" : "ds/ matches obvious", diff.slice(0, 12));
   }
   for (const script of ["audit-ds.mjs", "sync-ds.mjs", "sync-skills.mjs"]) {
+    if (noSkills && script === "sync-skills.mjs") continue;
     const mine = join(repo, "scripts", script);
     if (!existsSync(mine)) {
       add(script === "sync-skills.mjs" || script === "sync-ds.mjs" ? "FAIL" : "info", "copies", `No scripts/${script}. Copy it from obvious`);
@@ -91,6 +94,11 @@ if (self) {
     } else add("ok", "copies", `scripts/${script} matches obvious`);
   }
   const src = readFileSync(join(obvious, "scripts", "sync-skills.mjs"), "utf8");
+  if (noSkills) {
+    const found = existsSync(join(repo, ".claude", "skills")) ? readdirSync(join(repo, ".claude", "skills")) : [];
+    const shared = found.filter((n) => src.includes(`"${n}"`));
+    add(shared.length ? "FAIL" : "ok", "copies", shared.length ? "This repo opts out of the shared skills but has copies. Delete them" : "Takes no shared skills (.claude/no-shared-skills)", shared);
+  } else {
   const names = [...(src.match(/SKILLS = \[([\s\S]*?)\]/)?.[1] ?? "").matchAll(/"([\w-]+)"/g)].map((m) => m[1]);
   const stale = [];
   for (const name of names) {
@@ -103,6 +111,7 @@ if (self) {
     if (existsSync(join(repo, ".claude", "skills", name))) stale.push(`${name}: retired, and its folder is still here`);
   }
   add(stale.length ? "FAIL" : "ok", "copies", stale.length ? "Shared skills are out of date. Run node scripts/sync-skills.mjs" : `All ${names.length} shared skills match obvious`, stale);
+  }
 }
 
 /* ---- wired into the checks ------------------------------------------------ */
@@ -114,7 +123,7 @@ if (pkg && usesObvious && !self) {
   const runs = (name, re) => re.test(all) && (re.test(check) || check.includes(name));
   const missing = [];
   if (existsSync(join(repo, "ds")) && !runs("ds:check", /sync-ds\.mjs --check/)) missing.push("the ds/ check (sync-ds.mjs --check)");
-  if (!runs("skills:check", /sync-skills\.mjs --check/)) missing.push("the skills check (sync-skills.mjs --check)");
+  if (!noSkills && !runs("skills:check", /sync-skills\.mjs --check/)) missing.push("the skills check (sync-skills.mjs --check)");
   if (!runs("ds:audit", /audit-ds\.mjs[^&|]*--max/)) missing.push("the audit with a --max budget (audit-ds.mjs --max N)");
   add(missing.length ? "FAIL" : "ok", "checks", missing.length ? "npm run check doesn't run everything that keeps it connected" : "npm run check runs the ds/, skills and audit checks", missing.map((m) => `missing ${m}`));
 }

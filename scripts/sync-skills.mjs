@@ -114,7 +114,15 @@ export function run({ source, target, check }) {
   return { stale, report };
 }
 
+/* A repo with this file takes no shared skills: a public site, say, where
+ * they'd be published. The sync does nothing there, and --check passes. */
+export const OPT_OUT = ".claude/no-shared-skills";
+
 function main(args) {
+  if (existsSync(join(process.cwd(), OPT_OUT))) {
+    console.log(`${OPT_OUT} is here, so this repo takes no shared skills. Nothing to do.`);
+    return 0;
+  }
   const ref = args.includes("--ref") ? args[args.indexOf("--ref") + 1] : "main";
   const check = args.includes("--check");
   let source;

@@ -155,7 +155,8 @@ How many hours daylight saving has taken from you. React and Vite. Theme
 ## eye-for-type
 
 Learn and practise kerning and rag. Static ES modules, no app dependencies.
-Theme `specimen`.
+Theme `specimen`. Public, and staying that way, so it takes ds/ but none of
+the skills (`.claude/no-shared-skills`). Never copy skills into it.
 
 - **Ships:** PR to `main`, CI, Vercel (`scripts/build.sh`).
 - **Checks:** `npm run check`: unit tests, `ds:check`, audit, build, 36
