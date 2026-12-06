@@ -111,7 +111,13 @@ Ritual: morning and night skincare checklist. Vite,
 React 19, Framer Motion, localStorage only, share links in the URL hash.
 Theme `routine`, whose palette follows the clock.
 
-- **Ships:** PR to `main`, CI, Vercel.
+Offline since 6 Dec 2026: Trev doesn't need it any more, so the Vercel
+project is paused and the address gives a 503. The code stays on GitHub.
+Anyone's saved routine is in their own phone's storage for that address,
+so it's still there if the project is ever unpaused. Don't unpause it
+without Trev asking.
+
+- **Ships:** PR to `main`, CI, Vercel (paused, see above).
 - **Checks:** `npm run check`: typecheck, lint, vitest, build, `ds:check`,
   `skills:check`, audit (`--max 52`), Playwright at 390 and 1280, morning
   and night.
