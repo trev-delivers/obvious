@@ -190,7 +190,15 @@ people outside the family. Theme `parchment`, takes obvious's primitives.
 Open to changes like Trev's other sites since 6 Dec 2026 (it was read only
 before).
 
-- **Ships:** PR to `main`, merge, Vercel deploys `main`.
+- **Ships:** the village uses `brookwoodtrail.vercel.app`, which Vercel builds
+  from the branch `ccr-0396877f-jirjly`, not `main`. A push to that branch is
+  live at once, so only with Trev's yes, and after checking a preview. Since
+  6 Dec 2026 `main` holds the same trail (last year's emoji-song site is
+  gone) and builds `brookwood-hunt.vercel.app`. Moving the trail address onto
+  `main` is a Vercel setting for Trev, after the trail ends on 12 Dec.
+- **Checks:** today's trail has no `npm run check` (that came with last
+  year's site): run `npx tsc --noEmit` and `npm run build`, then play it at
+  390 and 1280 wide. What follows describes last year's site.
 - **Checks:** `npm run check`: typecheck, build, `ds:check`, `skills:check`
   and the audit (`--max 103`; the current audit counts the print sheet's
   greys, which the old copy missed). There's no test suite yet, so also open
