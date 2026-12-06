@@ -112,16 +112,17 @@ React 19, Framer Motion, localStorage only, share links in the URL hash.
 Theme `routine`, whose palette follows the clock.
 
 - **Ships:** PR to `main`, CI, Vercel.
-- **Checks:** `npm run check`: typecheck, lint, vitest, build, audit,
-  Playwright at 390 and 1280, morning and night.
+- **Checks:** `npm run check`: typecheck, lint, vitest, build, `ds:check`,
+  `skills:check`, audit (`--max 52`), Playwright at 390 and 1280, morning
+  and night.
 - **Danger zones:** storage keys and shape (`rg.*.v8`); the share format;
   step IDs (default ones are fixed, `am-1` and so on); the 4am day boundary;
   the technique content.
 - **Open issues:**
   1. Muted footer text is about 2.4:1.
   2. Step rows are a `role=checkbox` with a link and a button inside.
-  3. Its copy of `scripts/audit-ds.mjs` is out of date: it passes `--max 0`,
-     while obvious's current audit finds 52 (radii and px font sizes).
+  3. The audit finds 52 values going round the system, mostly radii and px
+     font sizes. The budget can only go down from there.
 
 ## condiment-gallery
 
@@ -131,7 +132,7 @@ Neon, next-auth 4, react-three-fiber. On the `condimental` theme. Not live
 yet; work merges into `claude/condiment-gallery-setup-tspvdf`.
 
 - **Checks:** `npm run check`: typecheck, lint, vitest, build, `ds:check`,
-  audit, Playwright.
+  `skills:check`, audit (`--max 0`), Playwright.
 - **Danger zones:** the hand-written next-auth adapter; the sign-in
   allowlist; the shared WebGL renderer for gallery stills.
 - **Open issues:**
@@ -144,12 +145,18 @@ How many hours daylight saving has taken from you. React and Vite. Theme
 `dissonance`.
 
 - **Ships:** PR to `main`, CI, Vercel.
-- **Checks:** `npm run check`: lint, vitest, `dst:check`, build, audit,
-  Playwright.
+- **Checks:** `npm run check`: lint, vitest, `dst:check`, build, `ds:check`,
+  `skills:check`, audit (`--max 7`), Playwright. Run it on the Node in
+  `.nvmrc`: a newer Node has a newer tz database and the table test fails.
 - **Danger zones:** `src/lib/dst-table.js` is generated from tzdb by
   `scripts/gen-dst.mjs`. When Node's tz database changes, run
   `npm run dst:generate` and bump `.nvmrc`.
-- **Open issues:** none known.
+- **Open issues:**
+  1. The table is from tz 2025b. Newer Node ships 2026e, which changes
+     Pacific Canada's clocks from 2027, so the table needs regenerating and
+     `.nvmrc` bumping. Trev's call, because it changes answers on the page.
+  2. `ds-proposals/` still says its pieces came from transitions.dev, and
+     uses the old `t-` class names. It isn't imported by the app.
 
 ## eye-for-type
 
@@ -173,16 +180,19 @@ Open to changes like Trev's other sites since 6 Dec 2026 (it was read only
 before).
 
 - **Ships:** PR to `main`, merge, Vercel deploys `main`.
-- **Checks:** there's no `npm run check` or test suite yet. Run the
-  typecheck, `npm run build` and `ds:audit` (31 on 6 Dec 2026), then open the
-  production build at 390 and 1280 wide and play a solve, a return visit
-  and reduced motion.
+- **Checks:** `npm run check`: typecheck, build, `ds:check`, `skills:check`
+  and the audit (`--max 103`; the current audit counts the print sheet's
+  greys, which the old copy missed). There's no test suite yet, so also open
+  the production build at 390 and 1280 wide and play a solve, a return
+  visit and reduced motion.
 - **Danger zones:** it's live for the village, so a broken page is public.
-  `supabase/setup.sql` has RLS on every table: never run SQL against the
-  live database without Trev's yes. Motion follows better-motion; the intro
-  drawing and the stamp are the 2 moments he chose to keep big.
-- **Worth copying:** that RLS setup, and the `.ds-audit.json` notes with
-  measured reasons.
+  There's no database: the posters are `data/posters.ts`, the songs only
+  leave the server in reply to a right guess (`app/api/guess`), and each
+  player's finds stay in their own browser (`brookwood_progress`). Motion
+  follows better-motion; the intro drawing and the stamp are the 2 moments
+  he chose to keep big.
+- **Worth copying:** answers kept on the server, and the `.ds-audit.json`
+  notes with measured reasons.
 
 ## ground-frames-register
 
@@ -210,8 +220,9 @@ Trev's second pixel-art game. TypeScript, Vite, Vitest, one canvas. Read
 
 - **Ships:** work branches with neutral names PR straight to `main`, CI,
   Vercel; then check the build line on the menu matches.
-- **Checks:** `npm run check`: tsc, vitest, build, smoke test across menu,
-  sandbox, launch, fight and flight at 3 sizes. One heavy process at a time.
+- **Checks:** `npm run check`: tsc, vitest, build, the production-safe check,
+  `skills:check`, smoke test across menu, sandbox, launch, fight and flight
+  at 3 sizes. One heavy process at a time. No ds/: it takes the skills only.
 - **Danger zones:** surprises leaking in titles and branch names; storage
   keys with 2 naming schemes (leave them).
 - **Open issues:**
@@ -223,7 +234,8 @@ Trev's second pixel-art game. TypeScript, Vite, Vitest, one canvas. Read
 Trev's first pixel-art brawler with minigames. Same stack as holy-pixels.
 
 - **Ships:** PR to `main`, CI, Vercel. Build sha on the title screen.
-- **Checks:** `npm run check`: tsc, about 2,400 tests, build, smoke test.
+- **Checks:** `npm run check`: tsc, `skills:check`, about 2,400 tests,
+  build, smoke test. No ds/: it takes the skills only.
 - **Danger zones:** achievement IDs (use the `RENAMED` map, never delete);
   save versions; surprises in branch names.
 - **Open issues:**
