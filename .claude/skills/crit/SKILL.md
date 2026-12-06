@@ -1,13 +1,18 @@
 ---
-name: design-critique
-description: Runs a structured design critique of screenshots, a URL or a running app the way a senior product designer runs a crit. Establishes the goal, user and task first, captures its own screenshots with Playwright at 390 and 1280 wide in light and dark, then reviews against the goal across hierarchy, layout and spacing, type, colour and contrast, consistency with obvious and platform conventions, every state, flows, IA and labels, feedback, motion, content and responsive behaviour. Returns findings ranked by impact on the task, what's working, and taste notes kept apart. Use when asked to critique, review, give feedback on, "crit", sense-check or "tell me what's wrong with" a design, screen, page, flow, prototype or app, or "does this work", "what would a designer say", "is this any good".
+name: crit
+description: Runs a design crit of screenshots, a URL or a running app the way a senior product designer would, asking whether the screen does its job for the person it's for. Establishes the goal, user and task first, captures its own screenshots with Playwright at 390 and 1280 wide in light and dark, makes the empty, loading and error states appear, then looks through 12 lenses from hierarchy to responsive behaviour. Returns findings ranked by impact on the task, what's working, and taste notes kept apart. Use when asked for a crit, a design critique, a design review, design feedback, a sense-check, "tell me what's wrong with this screen", "does this work", "what would a designer say" or "is this any good" about a design, screen, page, flow or prototype. It judges and hands over: WCAG measuring goes to works-for-everyone, a motion audit to better-motion, the token audit to keep-it-obvious, rewrites to words-on-screen, and security to is-it-safe.
 ---
 
-# Design critique
+# Crit
 
 A critique asks 1 question: does this design do what it's for, for the
 person it's for? It isn't a usability test, a code review or a list of
 preferences. Everything below serves that question.
+
+A crit looks across everything and goes deep on nothing. Where a lens
+touches another skill's job, the crit names the problem as the person meets
+it and hands the measuring to that skill ("Hand-offs", at the end). This
+skill used to be called `design-critique`.
 
 Copy this checklist into your working notes and tick it off:
 
@@ -47,7 +52,7 @@ Never critique from code alone. Run the capture script from the app's own
 folder (so it finds that app's Playwright, or the global one). It installs
 nothing and uses the preinstalled Chromium. The script sits in this skill's
 `scripts/` folder; in an app without its own copy of the skill, use
-obvious's (`<obvious checkout>/.claude/skills/design-critique/scripts/`):
+obvious's (`<obvious checkout>/.claude/skills/crit/scripts/`):
 
 ```sh
 node <skill folder>/scripts/capture.mjs <url> \
@@ -82,25 +87,25 @@ The contrast count skips text over images and gradients; judge those by eye.
 
 If the app uses obvious, find out which theme and what's allowed:
 
-1. Theme: look for `ds/css/themes/<name>.css` or
-   `obvious/css/themes/<name>.css` imports
-   (`grep -rn "css/themes/" --include=*.css --include=*.ts* --include=*.html .`
-   outside `node_modules`). The theme's colours, faces, radius and density
-   are in obvious's `src/themes/<name>.json`.
-2. `ds/` folder: vendored by `scripts/sync-ds.mjs`; `--check` says if it's
-   stale. An npm install shows as `obvious` in `package.json`.
-3. Exceptions: the app's `.ds-audit.json` lists deliberate breaks with a
+1. Theme and `ds/`:
+   `node <obvious>/.claude/skills/keep-it-obvious/scripts/ds-context.mjs <app>`
+   prints the theme, how the app takes obvious and its exceptions (read
+   only). The theme's colours, faces, radius and density are in obvious's
+   `src/themes/<name>.json`.
+2. Exceptions: the app's `.ds-audit.json` lists deliberate breaks with a
    reason. Don't report those as new problems; mention them only if the
    reason no longer holds.
-4. Known contrast failures: obvious's `docs/contrast.md` lists theme pairs
+3. Known contrast failures: obvious's `docs/contrast.md` lists theme pairs
    that fail and are waiting on a decision. Report them as known, once.
-5. Optional evidence: from the obvious repo,
+4. Optional evidence: from the obvious repo,
    `node scripts/audit-ds.mjs <app path>` counts values that go around the
    system. Use it as evidence; it doesn't replace looking.
 
 The design rules themselves (no monospace, no eyebrows, the theme's 2 faces,
-no generated-site furniture) are in obvious's CLAUDE.md. The token scale to
-judge spacing and type against is in `references/lenses.md`.
+no generated-site furniture) are in `keep-it-obvious`'s
+`references/rules.md`, and the token catalogue is its
+`references/building.md`. `references/lenses.md` has the scale steps to
+judge spacing and type against.
 
 ## 4. First pass: be the user
 
@@ -195,13 +200,18 @@ Rules for findings:
 
 ## Hand-offs
 
-- Fixing what the crit found is a separate job: `engineer`, with its
-  `references/standards/design.md`. Token and audit work goes to
-  `design-system-guardian` if it's installed.
-- A full accessibility audit goes beyond this skill's contrast, target and
-  reflow checks: use `a11y-review`.
-- Rewriting the words: `write-like-trev`. Tuning motion:
-  `transitions-polish`.
+A crit names the problem and stops. These own what comes next:
+
+- Fixing what the crit found: `engineer`.
+- Values that go around obvious, the audit number and exceptions:
+  `keep-it-obvious`. The crit only says where the screen looks off-system.
+- Contrast, targets, reflow, keyboard and screen reader: the crit reports
+  what it saw at 390 and 1280. Measuring against WCAG 2.2 AA is
+  `works-for-everyone`.
+- Motion: the crit says whether movement helped or got in the way of the
+  task. An audit of every animation, and what to change, is `better-motion`.
+- The words: the crit notes copy that fails the task. A pass over every
+  string is `words-on-screen`, and how it should sound is `write-like-trev`.
 
 ## References
 

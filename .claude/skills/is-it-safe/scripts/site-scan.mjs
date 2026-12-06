@@ -14,7 +14,7 @@
  * on its own (a table with no RLS, a header that isn't there). "Check by
  * hand" are things a pattern can only point at (innerHTML fed from a
  * variable): a person or the reviewing agent reads the code before calling
- * it a problem. The site-review skill says how.
+ * it a problem. The is-it-safe skill says how.
  *
  * Exit code 1 when there's a Critical or High finding, 2 on bad arguments.
  *

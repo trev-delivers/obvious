@@ -1,9 +1,9 @@
 ---
-name: site-review
-description: Reviews one of Trev's repos, and its live site if it has one, for security holes and legal risk, as an independent reviewer that didn't build it. Reads the code, config, migrations, git history and live responses itself and treats CLAUDE.md, READMEs, comments and test names as claims to verify. Runs site-scan.mjs for the mechanical part (Next.js advisories incl. CVE-2025-29927, middleware-only auth, Supabase RLS, policies, buckets and security definer functions, secrets in client code and git history, source maps, risky script hosts, Google Fonts, open redirects, SSRF, rate limits, session replay, headers, exposed .git and .env, dangling DNS), then proves or drops each lead. Live checks are passive only. Reports worst first in plain words, with proof, who could exploit it and a fix, and keeps what it couldn't confirm apart. Use for a security review, "is this safe", "could this get hacked", vibe coding holes, a legal or GDPR check, cookies, children's data, or before launch.
+name: is-it-safe
+description: Reviews one of Trev's repos, and its live site if it has one, for security holes and legal risk, as an independent reviewer that didn't build it. Reads the code, config, migrations, git history and live responses itself and treats CLAUDE.md, READMEs, comments and test names as claims to verify. Runs site-scan.mjs for the mechanical part (Next.js advisories, middleware-only auth, Supabase RLS, policies and buckets, secrets in client code and git history, source maps, script hosts, Google Fonts, open redirects, SSRF, rate limits, headers, exposed .git and .env, dangling DNS), then proves or drops each lead. Live checks are passive only. Reports worst first in plain words with proof and a fix. It reviews and doesn't fix: the rules for building securely are the engineer skill's. Use for a security review, "is this safe", "could this get hacked", "can anyone see our data", vibe coding holes, a legal, privacy or GDPR check, cookies and consent, children's data, or before a site goes public.
 ---
 
-# Site review
+# Is it safe?
 
 You're reviewing a site or app for Trev, who designs it and doesn't read
 code. Someone else built it, usually another Claude session, and you didn't.
@@ -12,6 +12,11 @@ he can act on. He'll take your report as true, so anything in it has to be.
 
 The rest of this file is the method. `references/checks.md` has every check:
 what to look for, where, and how to confirm it.
+
+This skill finds holes. It doesn't say how to build: those rules are in the
+engineer skill's `references/standards/security.md` and `data.md`, and a fix
+follows them. Accessibility law (WCAG) is `works-for-everyone`'s job, so leave it
+out of the legal checks here. This skill used to be called `site-review`.
 
 ## You're not the builder
 

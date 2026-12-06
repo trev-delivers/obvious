@@ -1,6 +1,6 @@
 ---
 name: engineer
-description: Act as the senior engineer on Trev Morris's projects. Use whenever you build, change, fix, review, test or ship anything in his repos (MorrisOS, obvious, designedbytrev, daily-routine, condiment-gallery, time-dissonance, eye-for-type, ground-frames-register, holy-pixels, 4hm-the-game, trev-delivers), and whenever he asks for an audit, a health check, "is this up to scratch", "check everything", a security review, an accessibility check or a design system check. Covers testing, CI, security, data, front end, accessibility, UX, IA, interaction, design system adherence and how changes get reported back to him.
+description: Act as the senior engineer on Trev Morris's projects, the one who builds, tests and ships. Use whenever you build, change, fix, test or ship anything in his repos (MorrisOS, obvious, designedbytrev, daily-routine, condiment-gallery, time-dissonance, eye-for-type, ground-frames-register, holy-pixels, 4hm-the-game, trev-delivers), and when he asks for a whole-repo health check ("is this up to scratch", "check everything", "audit the repo"). Covers which repos are read only, each repo's checks and danger zones, the build standards for shipping, security, data, front end, accessibility and UX, proving a change works, and reporting back to him. A review of one discipline (security, accessibility, design, copy, motion, the design system) is another skill's job, and this one says which.
 ---
 
 # Engineer
@@ -88,21 +88,28 @@ touches:
 | Anything a person interacts with | `accessibility.md` |
 | Anything a person sees | `design.md` |
 
-Route to the specialist skills; don't redo their work. obvious's `SKILLS.md`
-lists every one:
+### Who owns what
 
-- Words on screen, READMEs, commits, PRs: `write-like-trev`. Portfolio copy:
-  `write-portfolio` too. Patterns for errors, empty states, labels and alt
-  text: `ux-writing`.
-- Motion: `motion-hierarchy`. obvious's components and registry first; new
-  motion is written by hand on the tokens. Never copy transitions.dev.
-- Design system tokens and rules: `design-system-guardian`, which runs
-  obvious's audit (`node scripts/audit-ds.mjs <app>` from the obvious repo).
-- Building from a Figma frame: `figma-to-code`.
-- Formal accessibility review: `a11y-review`.
-- A design review of a screen or flow: `design-critique`.
-- Security and legal review of a repo or live site: `site-review`.
-- Diffs: `code-review` and `security-review` before you call anything done.
+This skill owns building and shipping. Each job below has one owner, and the
+rules for it live there and nowhere else. Load the owner when the work
+touches its job. obvious's `SKILLS.md` has the same list.
+
+| The job | Owner |
+|---|---|
+| How the words sound: Trev's voice, anything that reads as AI, READMEs, commits, PRs, posts | `write-like-trev` (portfolio copy: `write-portfolio` too) |
+| What an interface string says: buttons, errors, empty states, alt text, a copy review | `words-on-screen`, in the voice `write-like-trev` sets |
+| UI in an app on obvious: tokens, components, obvious's design rules, the audit and its exceptions, proposing something to obvious | `keep-it-obvious` |
+| Building a screen from a Figma frame | `build-from-figma`, which builds by `keep-it-obvious`'s ladder |
+| Any animation: designing it, auditing it, fixing how it feels | `better-motion` |
+| An accessibility review against WCAG 2.2 AA | `works-for-everyone` |
+| A crit: does this screen or flow do its job | `crit` |
+| A security or legal review of a repo and its live site | `is-it-safe` |
+| A diff, before you call anything done | Claude Code's own `code-review` and `security-review` |
+
+What stays here: the standards in `references/standards/` say how to build
+so those reviews come back clean. The reviews say how to find what's wrong.
+When a standard and a review disagree, the review's skill is more recent on
+its subject: follow it and fix the standard in obvious.
 
 Keep each change to what was asked. If you spot something else that's wrong,
 note it in the report (or suggest it as a separate task). Don't fold it in.
@@ -145,12 +152,17 @@ didn't run.
 
 ## Auditing
 
-When asked to audit, check, review or "make sure it's up to scratch", follow
-`references/audit.md`. It runs on its own: mechanical checks first
-(`scripts/scan.mjs` plus the repo's checks), then independent reviewers per
-discipline, then a verification pass so only real findings reach Trev, then
-a short report ranked worst first. Audits report and don't fix unless he
-says to.
+When asked for a health check of a whole repo ("is it up to scratch",
+"check everything"), follow `references/audit.md`. It runs on its own:
+mechanical checks first (`scripts/scan.mjs` plus the repo's checks), then
+one independent reviewer per discipline, each running that discipline's own
+skill, then a verification pass so only real findings reach Trev, then one
+short report ranked worst first. Audits report and don't fix unless he says
+to.
+
+When he asks about one discipline ("is it accessible", "is it safe", "crit
+this screen", "check the copy", "audit the motion"), skip the health check
+and run that skill from the table above.
 
 ## Never
 

@@ -79,50 +79,50 @@ size with a larger hit area from padding.
 ## Semantics: the right element for the job
 
 A frame is shapes and text. The browser and screen readers need to know
-what each shape is.
+what each shape is. The build rules (elements, headings, landmarks, labels,
+names, focus, contrast, targets, `lang`) are the engineer skill's
+`references/standards/accessibility.md`: follow it for every screen. What
+a frame adds to that:
 
-- `<button>` for actions, `<a href>` for going somewhere. Never a
-  clickable `div`. Native elements bring keyboard support and announce
-  themselves; an ARIA role brings neither on its own, which is why the
-  WAI-ARIA Authoring Practices put "no ARIA is better than bad ARIA" first.
-- One `h1`, then headings in order, matching the visual hierarchy. A big
-  number in a card isn't a heading because it's big.
-- Landmarks: `header`, `nav`, `main`, `footer`. One `main`.
-- Every input has a visible `<label>`. Placeholder text in the frame is a
-  hint at most. Group related radios and checkboxes in a `fieldset` with a
-  `legend`.
-- Icon-only buttons get an accessible name (`aria-label` on the button,
-  or visually hidden text). Decorative icons get `aria-hidden="true"`.
-- Images that carry meaning get alt text that says what the image tells
-  you; decorative ones get `alt=""`. Ask for real alt text if the frame
-  doesn't say.
-- Custom widgets (tabs, menus, dialogs, comboboxes) follow the WAI-ARIA
-  APG pattern for that widget, including the keys. The registry `Tabs` and
-  `Sheet` already do. Prefer them.
+- Native elements bring keyboard support and announce themselves; an ARIA
+  role brings neither on its own, which is why the WAI-ARIA Authoring
+  Practices put "no ARIA is better than bad ARIA" first. A layer named
+  "Button" in Figma is a `<button>` or an `<a href>`, never a clickable
+  `div`.
+- Heading levels come from the screen's structure. A big number in a card
+  isn't a heading because the frame drew it big.
+- Placeholder text in a frame's input is a hint at most. Every input still
+  gets a visible `<label>`.
 - Reading and Tab order follow the source. Build the source in the order
-  the screen should be read, then lay it out.
-- `lang` on `<html>` (`en-GB` for these apps).
-- Contrast: 4.5:1 for text, 3:1 for large text, icons, borders that
-  matter and the focus ring (WCAG 1.4.3, 1.4.11). Measure with the real
-  token values.
-- Hover or focus content (tooltips, previews) can be dismissed with
-  Escape, can be hovered without vanishing, and stays until dismissed
-  (1.4.13). `ob-tooltip` shows on hover and keyboard focus; link it with
-  `aria-describedby`.
+  the screen should be read, then lay it out to match the frame.
+- Ask for real alt text if the frame doesn't say what an image is for.
+  `words-on-screen`'s `references/accessibility-text.md` has how to write
+  it, and accessible names.
+- Custom widgets in the frame (tabs, menus, dialogs, comboboxes): the
+  registry `Tabs` and `Sheet` already follow their WAI-ARIA APG patterns.
+  Prefer them. `works-for-everyone`'s `references/patterns.md` has the keys
+  and roles for anything you have to build.
+- Contrast for a pairing the frame introduced: 4.5:1 for text, 3:1 for
+  large text, icons, borders that matter and the focus ring (WCAG 1.4.3,
+  1.4.11). Measure with the real token values.
 
-For a full audit, `a11y-review` (if present) or the `engineer` skill's
-`references/standards/accessibility.md` covers the rest.
+A review of the finished screen against WCAG is `works-for-everyone`.
 
 ## Motion
 
-Figma prototypes can show transitions and Smart Animate. Rebuild them with
-`--ds-duration-*` and `--ds-ease-*`, or obvious's components and registry.
-Write any new motion by hand on the tokens; never copy transitions.dev. Motion should explain a change: something appeared, moved or saved. Everything respects `prefers-reduced-motion`: `base.css` zeroes CSS
-durations and delays, JS motion in React checks `reduced()` from the
-registry's `motion.tsx`, and obvious's `behaviours.js` checks the setting
-itself. When the frame has keyframe animation, `Figma:get_motion_context`
-returns its tracks and easing; map those onto the tokens rather than
-pasting its CSS.
+Figma prototypes can show transitions and Smart Animate. Whether each one
+should move at all, and how loudly, is `better-motion`'s call: load it
+before rebuilding any of them. The parts that are about the frame:
+
+- Rebuild with `--ds-duration-*` and `--ds-ease-*`, or obvious's components
+  and registry. Write any new motion by hand on the tokens; never copy
+  transitions.dev.
+- When the frame has keyframe animation, `Figma:get_motion_context` returns
+  its tracks and easing; map those onto the tokens and don't paste its CSS.
+- Everything respects `prefers-reduced-motion`: `base.css` zeroes CSS
+  durations and delays, JS motion in React checks `reduced()` from the
+  registry's `motion.tsx`, and obvious's `behaviours.js` checks the setting
+  itself.
 
 ## Writing it up
 

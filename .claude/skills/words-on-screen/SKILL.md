@@ -1,14 +1,21 @@
 ---
-name: ux-writing
-description: Writes and reviews interface copy the way a senior content designer would. Covers buttons, links, labels, hints, placeholders, error messages, empty states, confirmations and destructive actions, success messages and toasts, onboarding, notifications, permission requests, settings and toggles, loading text, and accessibility text (alt text, accessible names, aria-labels, link text, status messages). Applies plain-language and readability research, inclusive language, writing for translation and string expansion, and a term list for consistency. Includes a script that lists every user-facing string in a folder of HTML, JSX, TSX or JS so a whole app can be reviewed. Defers to the product's own voice guide. Use when writing or changing any words in a UI, when asked for "UX copy", "microcopy", "UX writing", "content design", "button label", "error message", "empty state", "alt text", "aria-label", "make this clearer", "tidy the copy", a copy review, a content audit or a terminology check.
+name: words-on-screen
+description: Decides what each piece of interface copy has to say, the way a senior content designer would, and leaves how it sounds to the product's voice guide (write-like-trev in Trev's apps). Covers the shape of buttons, links, labels, hints, error messages, empty states, confirmations and destructive actions, toasts, onboarding, notifications, permission requests, settings, loading text, and accessibility text (alt text, accessible names, aria-labels, link text, status messages). Applies readability research, inclusive language, writing for translation, and a term list. Includes a script that lists every user-facing string in an app so its copy can be reviewed. Use when writing or changing a string in a UI, or when asked for "UX copy", "microcopy", "UX writing", "content design", "what should this button say", "error message", "empty state", "alt text", "aria-label", a copy review, a content audit or a terminology check. Prose outside the interface (READMEs, posts, commits, case studies) is write-like-trev alone.
 ---
 
-# UX writing
+# Words on screen
 
 Interface copy is part of the design. It's judged by whether the person can
 do the thing, first time, without having to think about the words. This skill
 has no voice of its own: it gives structure, evidence and checks, and the
 product's voice guide decides how it sounds.
+
+So there are 2 questions about any string, with one owner each. What does it
+have to say, and in what shape (a button is a verb and an object, an error
+says what went wrong and how to fix it)? That's here. How does it sound
+(which words, how dry, UK spelling, what reads as AI)? That's the voice
+guide, which in Trev's apps is `write-like-trev`. This skill used to be
+called `ux-writing`.
 
 ## 1. Find the voice before writing anything
 
@@ -100,7 +107,7 @@ When asked to review, audit or tidy the words in an app or a change, follow
    node <this-skill>/scripts/strings.mjs src app components --flags --terms
    ```
 
-   In obvious it lives at `.claude/skills/ux-writing/scripts/strings.mjs`.
+   In obvious it lives at `.claude/skills/words-on-screen/scripts/strings.mjs`.
    It prints each string with its file, line and kind (button, link, label,
    alt, aria-label, placeholder, toast, error and so on). `--flags` adds a
    "look at" note where a string matches a known problem; a note is a
@@ -150,11 +157,12 @@ Fix these on sight; they're the most common faults in real apps.
 ## 5. In an app that uses obvious
 
 - Voice comes from `write-like-trev`, which is stricter than these defaults
-  (its banned words, no em dashes, numerals, UK spelling).
+  (its banned words, no em dashes, numerals, UK spelling). Run its
+  `check-copy.mjs` over the strings as well as this skill's `strings.mjs`.
 - obvious's design rules are partly copy rules: labels are sentence case
   with no capitals and letter-spacing, no eyebrows above headings, no
-  arrows tacked onto links, no middle-dot strings of metadata. They're in
-  obvious's `CLAUDE.md` under "Design rules for every app that uses this".
+  arrows tacked onto links, no middle-dot strings of metadata. The list is
+  `keep-it-obvious`'s `references/rules.md`.
 - The app's copy of obvious is in `ds/` or `node_modules/obvious`. Copy
   lives in the app, not there.
 - Field errors go in the `ob-field` component's `.ob-field-message--error`,
@@ -162,19 +170,22 @@ Fix these on sight; they're the most common faults in real apps.
 - The `toasts` registry component removes an ok toast after 2.8 s and an
   error toast after 6 s. Use toasts for confirmations people don't have to
   act on. An error the person must fix belongs next to the thing that
-  failed. The engineer skill's `design.md` says the same.
+  failed.
 - `Switch`, `Tabs`, `Checkbox` and `SearchField` in the `motion` registry
   item take a `label` prop that becomes the accessible name. Write it as
   you would a visible label.
 
 ## Related skills
 
-- `write-like-trev`: voice, in Trev's apps. Always load it there.
+- `write-like-trev`: how it sounds, in Trev's apps. Always load it there.
+  It sends UI strings here for their shape.
 - The engineer skill's `references/standards/accessibility.md`: the build
-  rules for labels, names and live regions. This skill covers the words.
-- `a11y-review`: a full WCAG 2.2 audit of a live page. This skill feeds it
-  the wording findings.
-- `design-critique`: a whole-screen crit, where copy is one lens of many.
+  rules for labels, names and live regions (which element, which
+  attribute). This skill covers what the words say.
+- `works-for-everyone`: the WCAG 2.2 review of a live page. It finds a name
+  or an error that fails; the rewrite follows this skill.
+- `crit`: a whole-screen crit, where copy is one lens of many. A pass over
+  every string is this skill's review.
 
 ## References
 

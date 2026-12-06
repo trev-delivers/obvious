@@ -1,19 +1,27 @@
 ---
-name: a11y-review
-description: Reviews a live page, flow or app against WCAG 2.2 AA and reports to a designer, worst first, in plain words, with who is affected and a suggested fix for each finding. Runs a measured pass (axe-core when the app has it, a keyboard walk, target sizes, reflow at 320 px, text spacing, reduced motion, the accessibility tree), then the manual checks no tool can do (focus order and visibility, Focus Not Obscured, dragging, redundant entry, accessible authentication, forms and errors, dialogs and menus against the WAI-ARIA APG, live regions, zoom), checks contrast with obvious's contrast script, and separates real failures from tool false positives before anything is reported. Use when asked for an accessibility review, audit or check, "is this accessible", "WCAG", "a11y", "screen reader", "keyboard only", "contrast", "tap targets", "does this pass AA", or before shipping a new screen, form, dialog or flow.
+name: works-for-everyone
+description: Reviews a live page, flow or app against WCAG 2.2 AA and reports to a designer, worst first, in plain words, with who is affected and a suggested fix for each finding. Runs a measured pass (axe-core when the app has it, a keyboard walk, target sizes, reflow at 320 px, text spacing, reduced motion, the accessibility tree), then the manual checks no tool can do (focus order and visibility, dragging, redundant entry, accessible authentication, forms and errors, dialogs and menus against the WAI-ARIA APG, live regions, zoom), measures contrast with obvious's contrast script, and drops tool false positives before anything is reported. It reviews and doesn't fix: the rules for building accessibly are the engineer skill's. Use for an accessibility review, audit or check, "is this accessible", "can everyone use this", "WCAG", "a11y", "screen reader", "keyboard only", "does the contrast pass", "tap targets", "does this pass AA", or before shipping a new screen, form, dialog or flow.
 ---
 
-# Accessibility review
+# Works for everyone
 
 You're reviewing a live page or app for a designer who can't read code. The
 output is a short report they can act on: what's broken, who it stops, how
 bad it is and what to change. Everything in it is something you saw happen
 in the browser.
 
-This skill is the full review. The day-to-day rules for building are in the
-engineer skill's `references/standards/accessibility.md`; follow those when
-fixing, and don't repeat them in the report as findings unless the page
-breaks them.
+This skill is the accessibility review, and the only one. The day-to-day
+rules for building are in the engineer skill's
+`references/standards/accessibility.md`; follow those when fixing, and don't
+repeat them in the report as findings unless the page breaks them. When a
+finding is about wording (a name that says nothing, an error with no fix,
+alt text), the rewrite follows `words-on-screen`'s
+`references/accessibility-text.md`. `crit` notices contrast and small
+targets in passing and sends them here to be measured. Whether motion is
+well designed is `better-motion`; this skill only checks it stops when asked
+and doesn't flash.
+
+This skill used to be called `a11y-review`.
 
 The standard is WCAG 2.2 Level AA (W3C Recommendation, 12 December 2024).
 4.1.1 Parsing is obsolete and removed in 2.2, so never report it. WCAG 3 is a
@@ -64,10 +72,10 @@ messages to finish a flow; stop at the last safe step and say so.
 
 For an app that uses obvious:
 
-- **Theme:** `grep -rhoE "(ds|obvious)/css/themes/[a-z]+\.css" --include=*.css --include=*.html --include=*.tsx --include=*.ts --include=*.jsx --include=*.js . --exclude-dir=node_modules`
-  or look for `data-ds-theme` on `<html>`. The synced copy lives in `ds/`
-  (`ds/css/themes/<name>.css`, `ds/js/tokens.json`); npm apps import
-  `obvious/css/themes/<name>.css`.
+- **Theme:** `node <obvious>/.claude/skills/keep-it-obvious/scripts/ds-context.mjs <app>`
+  prints the theme and how the app takes obvious (read only). The synced
+  copy lives in `ds/` (`ds/css/themes/<name>.css`, `ds/js/tokens.json`); npm
+  apps import `obvious/css/themes/<name>.css`.
 - **Known contrast failures:** the rows for that theme in obvious's
   `docs/contrast.md`. Read them first so you recognise them on the page.
 - **Does the app import `base.css`?** It gives the shared focus ring

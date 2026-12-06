@@ -86,7 +86,8 @@ proportions. `--ds-radius-full` for pills and circles. Borders:
 `--ds-ease-out` is the house curve, plus `-in`, `-in-out` and `-spring`.
 Anything longer than 900ms is a loop or choreography, which is a recorded
 exception. New motion is written by hand with these tokens. Never copy
-transitions.dev.
+transitions.dev. Which duration and curve suit which move is
+`better-motion`'s call.
 
 **Controls and layers**: `--ds-control-height-sm/md/lg` and
 `--ds-control-pad-x-*` scale with the theme's `--ds-density`;

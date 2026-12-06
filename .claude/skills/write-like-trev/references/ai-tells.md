@@ -138,7 +138,7 @@ Coined terms that sound analytical: "workload creep", "the acceleration trap" [T
 
 ### Elegant variation
 
-Rotating synonyms for one thing so no word repeats, from repetition penalties in older models [WP-AISIGNS]. ~~the app... the tool... the platform... the solution~~ Pick one name and keep it. GOV.UK and WCAG's consistent identification point the same way for UI terms (see `ux-writing`).
+Rotating synonyms for one thing so no word repeats, from repetition penalties in older models [WP-AISIGNS]. ~~the app... the tool... the platform... the solution~~ Pick one name and keep it. GOV.UK and WCAG's consistent identification point the same way for UI terms (see `words-on-screen`).
 
 ### Nominalisations
 

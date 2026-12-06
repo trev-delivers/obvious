@@ -5,6 +5,9 @@ realistic threats are small: a curious guest, a shared link, a bot hammering
 a form, a compromised dependency, an agent doing something it shouldn't. Fix
 the realistic ones properly. Don't build a fortress around a static game.
 
+These are the rules for building. Looking for holes in something already
+built, and the legal checks, are `is-it-safe`'s job.
+
 ## Access
 
 - **Enforce access in the database and repeat it on the server.** Hiding a

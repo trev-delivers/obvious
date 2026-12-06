@@ -19,10 +19,10 @@ import {
   cmpVersion,
   siteOf,
   failing,
-} from "../.claude/skills/site-review/scripts/site-scan.mjs";
+} from "../.claude/skills/is-it-safe/scripts/site-scan.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const script = join(here, "..", ".claude", "skills", "site-review", "scripts", "site-scan.mjs");
+const script = join(here, "..", ".claude", "skills", "is-it-safe", "scripts", "site-scan.mjs");
 const fixtures = join(here, "fixtures", "site-scan");
 const ids = (list) => new Set(list.map((f) => f.id));
 
