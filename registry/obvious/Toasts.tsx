@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { readMs } from "./motion";
 import "./toasts.css";
 
@@ -50,16 +51,22 @@ export function useToasts() {
   return { list, toast, dismiss: (id: number) => drop(id, "dismiss") };
 }
 
+/* Rendered straight into <body>, so an open sheet's `inert` on the rest of the page doesn't silence it:
+   a toast raised from inside a sheet still shows, can be tapped, and is read out. */
 export function Toasts({ list, dismiss }: { list: Toast[]; dismiss: (id: number) => void }) {
   const live = list.filter((t) => t.state === "live");
-  return (
+  const [body, setBody] = useState<HTMLElement | null>(null);
+  useEffect(() => setBody(document.body), []);
+  if (!body) return null;
+  return createPortal(
     <div className="ob-toasts" aria-live="polite">
       <div className="ob-toast-stack">
         {list.map((t) => (
           <ToastBanner key={t.id} t={t} depth={Math.max(0, live.indexOf(t))} onTap={() => dismiss(t.id)} />
         ))}
       </div>
-    </div>
+    </div>,
+    body
   );
 }
 

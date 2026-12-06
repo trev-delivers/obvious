@@ -214,6 +214,20 @@ export function askGyro() {
     .catch(() => {});
 }
 
+/* ---------- frame loops on the page ---------- */
+
+/* How many tilt springs are stepping a frame right now, written to <html data-fx-loops>. obvious's rule is
+   1 or 2 effects moving on a screen; Morris OS's e2e tests read this to hold the guest page to it (5 Nov 2026:
+   iPhone Safari stopped painting parts of that page when every card ran its own). */
+const loops = new Set<object>();
+/* Exported so an app's own frame loop (Morris OS's key card) can count itself in the same total. */
+export function countLoop(key: object, on: boolean) {
+  if (on === loops.has(key)) return;
+  if (on) loops.add(key);
+  else loops.delete(key);
+  if (typeof document !== "undefined") document.documentElement.dataset.fxLoops = String(loops.size);
+}
+
 /* ---------- tilt ---------- */
 
 export type TiltOptions = {
@@ -270,11 +284,13 @@ export function tilt(stage: HTMLElement, o: TiltOptions = {}) {
     write(s.x, s.y);
     const settled = !drift && !s.active && !s.gyro && Math.abs(s.x) + Math.abs(s.y) + Math.abs(s.vx) + Math.abs(s.vy) < 0.0005;
     raf = s.visible && !settled ? requestAnimationFrame(step) : 0;
+    countLoop(s, raf !== 0);
   }
   const wake = () => {
     if (raf || !s.visible) return;
     last = performance.now();
     raf = requestAnimationFrame(step);
+    countLoop(s, true);
   };
   const read = (e: PointerEvent) => {
     const r = stage.getBoundingClientRect();
@@ -315,6 +331,7 @@ export function tilt(stage: HTMLElement, o: TiltOptions = {}) {
 
   return () => {
     cancelAnimationFrame(raf);
+    countLoop(s, false);
     io.disconnect();
     stopGyro();
     events.forEach(([n, fn]) => stage.removeEventListener(n, fn as EventListener));

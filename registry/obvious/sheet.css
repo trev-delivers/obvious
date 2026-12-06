@@ -1,13 +1,15 @@
 /* Sheet: bottom sheet on phones, centred dialog from 640px, or with `side` a
    drawer on the right from 640px. The phone slide (and the drawer's) is timed
    by --ob-sheet-open-dur and --ob-sheet-close-dur, the dialog by
-   --ob-dialog-open-dur and --ob-dialog-close-dur. */
+   --ob-dialog-open-dur and --ob-dialog-close-dur. With less motion it fades
+   for --ob-sheet-fade-dur instead. */
 
 :where(:root) {
   --ob-sheet-open-dur: 400ms;
   --ob-sheet-close-dur: 350ms;
   --ob-dialog-open-dur: 240ms;
   --ob-dialog-close-dur: 160ms;
+  --ob-sheet-fade-dur: var(--ds-duration-fast);
   --ob-sheet-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ob-sheet-radius: 28px;
   --ob-sheet-bg: var(--ds-color-surface-raised);
@@ -91,4 +93,15 @@ html.ob-sheet-lock, html.ob-sheet-lock body { overflow: hidden; }
   .ob-sheet.is-side .ob-sheet-panel.is-closing { transform: translateX(100%); transition-duration: var(--ob-sheet-close-dur); }
   .ob-sheet.is-side .ob-sheet-actions { border-radius: 0 0 0 var(--ob-sheet-radius); }
 }
-@media (prefers-reduced-motion: reduce) { .ob-sheet-shade, .ob-sheet-panel { transition: none !important; } }
+/* Less motion: no slide or scale, just a short fade in and out. Not !important on transform, so a drag still
+   moves the panel under the finger. */
+@media (prefers-reduced-motion: reduce) {
+  .ob-sheet-shade { transition: opacity var(--ob-sheet-fade-dur) linear !important; }
+  .ob-sheet-panel, .ob-sheet-panel.is-open, .ob-sheet-panel.is-closing,
+  .ob-sheet.is-side .ob-sheet-panel, .ob-sheet.is-side .ob-sheet-panel.is-open, .ob-sheet.is-side .ob-sheet-panel.is-closing {
+    transform: none; scale: none; translate: none; opacity: 0;
+    transition: opacity var(--ob-sheet-fade-dur) linear !important;
+  }
+  .ob-sheet-panel.is-open, .ob-sheet.is-side .ob-sheet-panel.is-open { opacity: 1; }
+  .ob-sheet.is-dragging .ob-sheet-panel { transition: none !important; }
+}
