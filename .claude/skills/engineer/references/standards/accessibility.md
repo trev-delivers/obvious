@@ -1,8 +1,11 @@
 # Accessibility
 
 The target is WCAG 2.2 AA everywhere, plus a few things that matter on
-phones. Check these on every change to something people interact with, and
-run `design:accessibility-review` for a full audit.
+phones. These are the rules for building. Check them on every change to
+something people interact with. Reviewing a finished page against WCAG is
+`works-for-everyone`'s job, what an accessible name or alt text should say
+is `words-on-screen`'s (`references/accessibility-text.md`), and the other
+skills point here for the build rules.
 
 ## Structure
 
@@ -34,26 +37,34 @@ run `design:accessibility-review` for a full audit.
   text.
 - Live regions announce the final value once. A number counting up inside
   `aria-live` chatters (eye-for-type).
-- Tooltips are linked with `aria-describedby`.
+- Tooltips are linked with `aria-describedby`, can be dismissed with Escape
+  and can be hovered without vanishing (WCAG 1.4.13).
+- Custom widgets (tabs, menus, dialogs, comboboxes) follow their WAI-ARIA
+  APG pattern, keys included. `works-for-everyone`'s
+  `references/patterns.md` has each one.
 - Toggle buttons have `aria-pressed`; groups of them have a group label.
 - Text in SVG or canvas has a text alternative with the actual information
   (trev-delivers' stats card).
 - Form fields have a real label. Placeholders disappear when you type, so
-  they can only ever be hints.
+  they can only ever be hints. Related radios and checkboxes sit in a
+  `fieldset` with a `legend`.
+- Decorative icons and images are hidden from screen readers
+  (`aria-hidden="true"`, `alt=""`).
 
 ## Seeing
 
-- Text contrast 4.5:1 (3:1 for 24px+, or about 18.5px bold). Non-text (focus rings,
-  borders that matter, icons) 3:1. Check muted and status colours: several
+- Text contrast 4.5:1 (3:1 for 24px+, or about 18.5px bold; WCAG 1.4.3).
+  Non-text (focus rings, borders that matter, icons) 3:1 (WCAG 1.4.11). Check muted and status colours: several
   obvious themes fail (routine accent 2.89, morris light warning 2.41, core
   white on accent 3.72). Measure with real values, don't eyeball.
 - Never block zoom. No `maximum-scale` or `user-scalable=no` (both games).
   Use `touch-action` on the canvas instead.
-- Information isn't carried by colour alone.
+- Information isn't carried by colour alone (WCAG 1.4.1).
 - Text no smaller than 12px; body 16px or more on phones.
 
 ## Motion
 
+- What should move at all is `better-motion`'s call. These are the floor.
 - Respect `prefers-reduced-motion` in CSS and in JS (Framer's
   `MotionConfig reducedMotion="user"`, obvious `prefersReducedMotion()`).
 - No flashing more than 3 times a second. Hit flashes in games tie to the
@@ -65,7 +76,7 @@ run `design:accessibility-review` for a full audit.
 ## Touch
 
 - Targets 44px or more on phones (obvious `--ds-control-tap-min`). 24px is
-  the legal minimum; it's fiddly with wet hands in a skincare app.
+  WCAG 2.2's floor (2.5.8); it's fiddly with wet hands in a skincare app.
 - Swipe areas don't trap the page scroll (eye-for-type's `touch-action:none`
   across the whole word).
 - Drag-to-reorder has a non-drag alternative.

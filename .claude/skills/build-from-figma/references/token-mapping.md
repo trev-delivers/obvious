@@ -47,7 +47,7 @@ That's why `match-tokens.mjs` takes `--theme` and `--width`.
 | Drop shadow | `--ds-shadow-sm` to `-xl`, `--ds-shadow-inset-hairline` | Shape only. Colour is the theme's `--ds-color-shadow-color`. |
 | Button or input height | `--ds-control-height-sm/md/lg`, `--ds-control-tap-min` (44px) | Heights scale with density. |
 | Horizontal padding in controls | `--ds-control-pad-x-sm/md/lg` | |
-| Prototype transition | `--ds-duration-*`, `--ds-ease-*` | Durations 100 to 900ms. Tune with `transitions-polish`. |
+| Prototype transition | `--ds-duration-*`, `--ds-ease-*` | Durations 100 to 900ms. `better-motion` says which suits which move. |
 | Layer order | `--ds-z-*` | raised, sticky, nav, overlay, modal, toast. |
 | Focus ring | `--ds-focus-width`, `-offset`, `-style` | `base.css` already draws it; don't restyle per screen. |
 

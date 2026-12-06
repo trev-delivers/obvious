@@ -6,7 +6,8 @@
  * to work as the engineer on Trev's projects, how to write like him, and the
  * design skills (design system, Figma to code, accessibility, critique, UX
  * writing, motion) and the security and legal review.
- * SKILLS.md lists every skill, these and the ones that live in one app.
+ * SKILLS.md lists every skill, these and the ones that live in one app, and
+ * says which job each one owns.
  * Each app keeps a copy of this script at scripts/sync-skills.mjs, the same
  * way it keeps sync-ds.mjs.
  *
@@ -16,7 +17,9 @@
  *   DS_LOCAL=../obvious node scripts/sync-skills.mjs   # from a local checkout
  *
  * Each skill folder is replaced whole, so a file removed in obvious goes
- * from the app too. Skills the app has of its own are left alone.
+ * from the app too. A skill obvious has renamed or dropped is in RETIRED,
+ * and its old folder is removed from the app, because nothing would update
+ * it again. Skills the app has of its own are left alone.
  */
 import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, mkdirSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
@@ -27,13 +30,27 @@ import { execFileSync } from "node:child_process";
 export const SKILLS = [
   "engineer",
   "write-like-trev",
-  "design-system-guardian",
-  "figma-to-code",
-  "a11y-review",
-  "design-critique",
-  "ux-writing",
-  "site-review",
-  "motion-hierarchy",
+  "words-on-screen",
+  "keep-it-obvious",
+  "build-from-figma",
+  "better-motion",
+  "works-for-everyone",
+  "crit",
+  "is-it-safe",
+];
+
+/* Names the shared skills used to have, each with what it's called now.
+   The sync removes these folders from an app, because nothing would update
+   them again. Add the old name here when a skill is renamed or dropped.
+   Never list a name an app might use for a skill of its own. */
+export const RETIRED = [
+  "ux-writing", // words-on-screen
+  "design-system-guardian", // keep-it-obvious
+  "figma-to-code", // build-from-figma
+  "motion-hierarchy", // better-motion
+  "a11y-review", // works-for-everyone
+  "design-critique", // crit
+  "site-review", // is-it-safe
 ];
 
 const REPO = process.env.DS_REPO ?? "https://github.com/trev-delivers/obvious.git";
@@ -81,6 +98,18 @@ export function run({ source, target, check }) {
     mkdirSync(join(target, ".claude", "skills"), { recursive: true });
     cpSync(from, to, { recursive: true });
     report.push(diff.length ? `${name}: updated (${diff.length} file${diff.length === 1 ? "" : "s"})` : `${name}: already current`);
+  }
+  for (const name of RETIRED) {
+    if (SKILLS.includes(name)) throw new Error(`${name} is in both SKILLS and RETIRED`);
+    const old = join(target, ".claude", "skills", name);
+    if (!existsSync(old)) continue;
+    if (check) {
+      stale = true;
+      report.push(`${name} is retired and still here`);
+      continue;
+    }
+    rmSync(old, { recursive: true, force: true });
+    report.push(`${name}: removed (retired)`);
   }
   return { stale, report };
 }

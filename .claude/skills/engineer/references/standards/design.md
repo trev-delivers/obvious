@@ -1,46 +1,18 @@
-# Design, UX, IA and interaction
+# UX, IA and interaction
 
 Trev designs. Your job is to build what he means, keep it consistent with the
-system, and catch the things a designer would spot on a phone. When you have
+system, and catch the things a designer would spot on a phone. These are the
+rules for building. Judging a finished screen is `crit`'s job. When you have
 to make a design call he hasn't made, make the plainest one that fits the
 system, and list it under "What I decided for you".
 
 ## The design system
 
-The rules live in obvious's CLAUDE.md under "Design rules for every app that
-uses this". As checks:
-
-1. Colours, radius, durations and easing come from `--ds-*` tokens.
-2. Spacing and type come from the scale and the type roles
-   (`--ds-type-h1-*` and so on). Size, leading and tracking travel together.
-3. The theme's pair of faces only: `--ds-font-display` for headings,
-   `--ds-font-sans` for everything else. Load no other fonts.
-4. No monospace anywhere. Figures use `font-variant-numeric: tabular-nums`.
-5. No eyebrows: no small label above a heading, nothing uppercase with
-   letter-spacing. Labels are sentence case, `label` type role, no tracking.
-6. None of the generated-site furniture: gradient text or washes, pill
-   badges above headings, glows and blobs, a coloured stripe down a card,
-   01/02/03 on things that aren't steps, hover lift on every card, fade-up on
-   every section, emoji or icons in coloured squares, arrows on links,
-   middle-dot metadata strings.
-7. Exceptions are written in `.ds-audit.json` with the measured reason
-   (brookwood-hunt's contrast note is the model). An ignore without a reason
-   isn't an exception.
-8. `ds/` is current (`node scripts/sync-ds.mjs --check`), or the npm pin is
-   recent.
-
-`audit-ds.mjs` checks 1, 3, 4, 5 and gradient text from 6, and its app's
-copy can fall behind obvious's (run obvious's own on the app). Spacing,
-line height and weight literals get past it. `scripts/scan.mjs` in this
-skill checks more of 6 by pattern; `design-system-guardian` has the rest. Neither replaces looking at the
-screen. A clean audit isn't proof.
-
-Several apps break these today, including the system itself (it ships
-`ob-gradient-text`, the gold Trev asked for). Don't fix other people's breaches as a side effect;
-report them. Don't add new ones.
-
-Brookwood (parchment) is outside the family on purpose: it takes the
-primitives and none of the shared components. It's read only anyway.
+`keep-it-obvious` owns this: obvious's design rules as checks, which of them
+the audit catches, the order to build from, and how an exception gets
+recorded. Load it for anything a person sees in an app on obvious, and read
+its `references/rules.md`. Don't fix other people's breaches as a side
+effect; report them. Don't add new ones.
 
 ## UX
 
@@ -75,16 +47,16 @@ primitives and none of the shared components. It's read only anyway.
 - Motion is our own code. Don't copy or install transitions.dev snippets,
   and don't name things after them (no "Pro button"). Write it on the tokens
   and use the names other design systems use (Button, Badge, Tooltip).
-- Durations and easing from tokens. Open is a little slower than close.
-- Motion explains a change (something appeared, moved, was saved). Don't
-  decorate.
+- What moves, how far, how long and on which curve is `better-motion`'s
+  call. Load it before adding or changing any animation.
 - Feedback within 100ms of a tap. Pending states on buttons that wait.
 - Games follow holy-pixels' handoff rules: 44px targets, one primary button,
   Escape is Back, ask before ending a run, cutscenes say how to skip.
 
 ## Words
 
-Everything on screen goes through `write-like-trev`. Copy checks that can be
+Everything on screen goes through `words-on-screen` for what it says and
+`write-like-trev` for how it sounds. Copy checks that can be
 automated (no em dashes, length limits) belong in unit tests, as in
 holy-pixels' `blurbs.test.ts`.
 

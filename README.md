@@ -108,7 +108,8 @@ DS_LOCAL=../obvious node scripts/sync-ds.mjs   # against a local checkout
 The skills every repo should have live here in `.claude/skills/`, and
 [SKILLS.md](SKILLS.md) lists them with the ones that live in one app.
 `scripts/sync-skills.mjs` copies them into an app's `.claude/skills/` the
-same way, and leaves any skills of the app's own alone:
+same way, removes the folder of any shared skill I've since renamed or
+dropped, and leaves any skills of the app's own alone:
 
 ```sh
 node scripts/sync-skills.mjs           # pull main into .claude/skills/
@@ -194,7 +195,7 @@ build step of their own.
 ## Security and legal review
 
 Claude builds my apps, so I wanted a check that doesn't take Claude's word
-for it. The `site-review` skill reviews one repo, and its live site if it has
+for it. The `is-it-safe` skill reviews one repo, and its live site if it has
 one, for the usual holes in sites built this way (open Supabase tables,
 middleware-only sign-in, keys in the browser, exposed `.git`, dangling DNS)
 and the legal ones (Google Fonts, cookies, session replay, children,
@@ -205,8 +206,8 @@ what it can prove, worst first. It syncs into apps with the other skills.
 Its script does the mechanical part and needs nothing installed:
 
 ```sh
-node .claude/skills/site-review/scripts/site-scan.mjs ../MorrisOS
-node .claude/skills/site-review/scripts/site-scan.mjs ../designedbytrev --url https://designedbytrev.com
+node .claude/skills/is-it-safe/scripts/site-scan.mjs ../MorrisOS
+node .claude/skills/is-it-safe/scripts/site-scan.mjs ../designedbytrev --url https://designedbytrev.com
 ```
 
 It exits 1 on anything Critical or High. Against a live site it only makes a

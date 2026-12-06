@@ -1,6 +1,6 @@
 ---
 name: write-like-trev
-description: Write and edit copy in Trev Morris's voice, the way a good human content designer would. Use whenever you write or change user-facing words for Trev's projects, including UI strings, buttons, errors, empty states, page and marketing copy, blog posts, READMEs, docs, PR descriptions, commit messages and portfolio case studies. Also use when asked to tidy, tighten or de-AI any of that copy, or to check whether it sounds like AI.
+description: Trev Morris's voice, for anything that goes out under his name. Use whenever you write or edit words for his projects (page and marketing copy, blog posts, READMEs, docs, theme notes, PR descriptions, commit messages, reports to him, portfolio case studies), and for how the words in his apps sound. Has his real lines, his banned words and sentence shapes, the ranked list of AI tells, his UK spelling and style calls, and a script that flags the mechanical tells. Also use when asked to tidy, tighten or de-AI copy, "make this sound like me", or to check whether something reads as AI. What a button, error, empty state or alt text has to say is words-on-screen's job, and this skill sets how it sounds.
 ---
 
 # Write like Trev
@@ -166,7 +166,7 @@ Run this on every draft:
 
 ## By format
 
-**UI strings.** Buttons are a verb and a noun, sentence case, 1 to 3 words ("Save note", "Add recipe"), repeating the verb from the question above them. Destructive actions name the thing and the result: "Delete 'Weekend bakes'?" then "It goes for good, with its 14 recipes." then "Delete list" and "Cancel" (an example). Errors say what happened and what to do, with no blame, "Oops" or bare codes: "Couldn't load your finds. Check your signal and try again." Empty states say why it's empty and what to do next, and are the one place a joke often fits: "Nothing needs buying. Nice." Labels are short nouns; hints go under the label, never only in the placeholder. Toasts are past tense and name the thing: "Link copied." Toggles describe the on state: "Show prices". Don't describe position or colour. Use the stock phrase for stock situations ("Sign in to see this"). Pick one term per thing across the app. `ux-writing` has the rest.
+**UI strings.** `words-on-screen` owns what each kind of string has to say and its shape (a button is a verb and a noun, an error says what happened and what to do, a toast is past tense). Load it for any string. This skill adds how Trev's sound at that size. Often no subject at all: "Couldn't load your finds. Check your signal and try again." A consequence in his words: "It goes for good, with its 14 recipes." (an example). Empty states are the one place a joke often fits: "Nothing needs buying. Nice." No "Oops", no "please", no exclamation marks. Use the stock phrase for stock situations ("Sign in to see this").
 
 **Page copy.** The first line says what it is, for whom, in words a stranger would use. One idea per section. Evidence over adjectives. Skip the slogan and say the job: "Staff Product Designer at Cleo. 13 years across fintech, broadcast and consumer apps."
 

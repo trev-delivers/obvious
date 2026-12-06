@@ -1,14 +1,18 @@
 ---
-name: figma-to-code
-description: Builds a screen from a Figma frame in an app that uses the obvious design system, using obvious's --ds-* tokens, type roles, ob-* CSS components, ob-* registry components and the shadcn bridge instead of the frame's literal values. Maps Figma variables and styles to tokens and flags any value with no token, makes the fixed-width frame work at 390 and 1280 and everything between, adds the states and accessibility a frame can't show, then screenshots the build at the frame's width, compares it with Figma's render and reports the differences it kept. Use when given a figma.com/design link with a node-id, or asked to "build this from Figma", "implement this frame", "turn this design into code", "match the Figma", "design to code" or "handoff" in an app with a ds/ folder, an obvious dependency or a .ds-audit.json. Works alongside Figma's own figma-design-to-code skill, which handles the MCP calls.
+name: build-from-figma
+description: Builds a screen from a Figma frame in an app that uses the obvious design system. Maps the frame's variables and styles to obvious's --ds-* tokens, type roles and ob-* components and flags any value with no token, makes the fixed-width frame work at 390 and 1280 and everything between, adds the states and accessibility a frame can't show, then screenshots the build at the frame's width, compares it with Figma's render and reports the differences it kept. Use only when there's a Figma frame to build from: a figma.com/design link with a node-id, or "build this from Figma", "implement this frame", "turn this design into code", "match the Figma", "design to code" or "handoff", in an app with a ds/ folder, an obvious dependency or a .ds-audit.json. Works alongside Figma's own figma-design-to-code skill, which handles the MCP calls, and builds by keep-it-obvious's ladder and audit. UI work with no frame is keep-it-obvious on its own.
 ---
 
-# Figma to code, on obvious
+# Build from Figma
 
 A Figma frame is one picture of one state at one width. The job is to build
 the screen it describes, out of the system the app already uses, and then
 prove it looks like the frame. Figma's own skill knows how to read the file.
-This one knows obvious, and owns the mapping, the gaps and the check.
+This one owns 3 things: mapping the frame onto obvious, filling the gaps a
+frame leaves (other widths, other states), and checking the build against
+the frame. How to build on obvious once the mapping is done, the design
+rules and the audit are `keep-it-obvious`'s; load it alongside. This skill
+used to be called `figma-to-code`.
 
 The person reading the result is a designer. They judge it on screen at 390
 and 1280. Anything you changed from the frame, they need to hear about in
@@ -32,11 +36,9 @@ plain words.
 
 - Read the app's CLAUDE.md and README. Its rules win where they're stricter.
   If the `engineer` skill is present, follow its "Before you touch anything".
-- Theme: search the source for `css/themes/<name>.css`
-  (`grep -rn "css/themes/" --include=*.css --include=*.tsx --include=*.ts --include=*.html . | grep -v node_modules`).
-  Or run obvious's audit, which prints the themes it found:
-  `node scripts/audit-ds.mjs` from the app, or
-  `node /path/to/obvious/scripts/audit-ds.mjs /path/to/app`.
+- Theme, `ds/` or npm pin, registry items, exceptions and the audit budget:
+  `node /path/to/obvious/.claude/skills/keep-it-obvious/scripts/ds-context.mjs /path/to/app`
+  prints them all (read only).
 - Source of tokens: a `ds/` folder (synced by `scripts/sync-ds.mjs`) or
   `node_modules/obvious` (installed from a pinned tarball). Read
   `ds/js/tokens.json` or `node_modules/obvious/dist/js/tokens.json` for the
@@ -83,7 +85,7 @@ Code Connect mappings, unless the designer asks.
 Run, from the app's folder:
 
 ```sh
-node /path/to/obvious/.claude/skills/figma-to-code/scripts/match-tokens.mjs figma-vars.json --theme <theme> --width <frame width>
+node /path/to/obvious/.claude/skills/build-from-figma/scripts/match-tokens.mjs figma-vars.json --theme <theme> --width <frame width>
 ```
 
 Add the literal values from `get_design_context` that aren't variables
@@ -104,16 +106,12 @@ gradients, opacity and shadows are in [references/token-mapping.md](references/t
 
 ## 4. Map parts to components
 
-Before writing markup, decide what each part of the frame is:
-
-1. A Code Connect mapping: use that component.
-2. An obvious piece that does the job: `ob-button`, `ob-field`, `ob-chip`,
-   `ob-link`, `ob-tooltip`, `ob-badge`, `ob-inline-loading`, `ob-spinner`;
-   `Sheet`, `Toasts`, `PlusMenu`, `Tabs`, `Switch`, `SearchField`,
-   `Checkbox` from the registry.
-3. A component the app already has (search its components folder first).
-4. shadcn (dialog, popover, select) in a Tailwind app, through the bridge.
-5. Only then, new markup in the app, styled with tokens.
+Before writing markup, decide what each part of the frame is. A Code
+Connect mapping comes first: use that component. After that, take the first
+rung of `keep-it-obvious`'s ladder that does the job (something the app
+already has, an obvious component or registry item, a type role plus
+tokens, an app class built from tokens), with shadcn through the bridge for
+a dialog, popover or select in a Tailwind app.
 
 If an obvious piece looks different from the frame, use the piece and
 report the difference. Don't restyle it per screen. The table of parts, and
@@ -125,16 +123,17 @@ which frame shapes map to which, is in [references/token-mapping.md](references/
   max. Absolute positioning only where the design truly overlaps.
   [references/layout-and-responsive.md](references/layout-and-responsive.md)
   covers how each Figma setting maps and what to do at 390, 1280 and between.
-- obvious's design rules apply even when the frame breaks them: no
-  monospace, no eyebrows (capitals with letter spacing above a heading), no
-  gradient text, glows, coloured card stripes or arrows on links. Build the
-  rule-following version and report it as a kept difference. The designer
+- obvious's design rules apply even when the frame breaks them (no
+  monospace, no eyebrows, no gradient text and the rest: the list is
+  `keep-it-obvious`'s `references/rules.md`). Build the rule-following
+  version and report it as a kept difference. The designer
   can overrule it with an exception in `.ds-audit.json`.
 - Assets come from the Figma payload, per Figma's skill. No new icon
   packages.
 - Words in the frame are placeholders until confirmed. Keep them, but if
   they break `write-like-trev` (em dashes, "please", Title Case buttons),
-  flag them. Never invent copy for states the frame lacks without saying so.
+  flag them. Copy for a state the frame lacks follows `words-on-screen`'s
+  patterns, and the report says you wrote it.
 
 ## 6. States and semantics the frame can't show
 
@@ -175,8 +174,8 @@ Never call a comparison done that you didn't run, and never loosen
 - Keyboard: Tab through it; focus is visible and in a sensible order.
 - No console errors.
 - The app's own `npm run check` (or whatever its CLAUDE.md says). The
-  obvious audit must not go up. `design-system-guardian`, if present, has
-  the audit details.
+  obvious audit must not go up. `keep-it-obvious` says how to read it and
+  what to do with each new finding.
 - Contrast for any pairing the frame introduced, with real values. obvious's
   `scripts/contrast.mjs` covers the theme's own pairs.
 

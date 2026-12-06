@@ -316,66 +316,75 @@ revealWords(splitWords(heading)); // a heading, word by word`,
 
 /* ---- pages ----------------------------------------------------------- */
 
-/* The Claude skills I build with. Written out by hand because most of them
-   live in other repos, and because their text is working notes on each app,
-   which don't belong on the docs site. The page shows what each one is for
-   and nothing else, so there's nothing in the page to download. */
+/* The Claude skills I build with. Written out by hand because their text is
+   working notes on each app, which don't belong on the docs site. The page
+   shows what each one is for and where it hands over to the next, and
+   nothing else, so there's nothing in the page to download. Each skill has
+   one job: if 2 entries here start to sound alike, the skills have drifted
+   and SKILLS.md says who owns what. */
 const SKILLS = [
   {
     name: "engineer",
     title: "Engineer",
-    what: "The senior engineer on my projects. I can't read code, so it does the reviewing and testing too: runs the checks before and after, opens every page at phone and desktop width, and reports back in plain words with screenshots. It can audit a whole app on its own and only tell me what it could prove.",
-    inside: "standards for shipping, security, data, front end, accessibility and design, a page on each of my repos and what not to break in it, the audit routine, and a script that scans for broken design rules.",
+    what: "The one that builds. I can't read code, so it does the testing too: runs the checks before and after, opens every page at phone and desktop width, and reports back in plain words with screenshots. It knows each of my repos and what not to break in it. It doesn't mark its own work. The reviews are the skills further down, and when I ask if a whole app is up to scratch it runs them all and gives me one list, worst first.",
+    inside: "build standards for shipping, security, data, front end, accessibility and UX, a page on each of my repos, the health check routine, and 2 scripts: one scans a repo for broken rules, one checks an app is still taking obvious and hasn't started keeping its own copies.",
     used: "Every app",
   },
   {
-    name: "figma-to-code",
-    title: "Figma to code",
-    what: "I design in Figma and build with Claude, and the handoff was always where it went wrong: hex values copied from the frame, a layout that worked at one width, no idea what happens when a list is empty. This builds the screen from my design system instead. It matches every value in the frame to a token and tells me which ones have no match, makes it work on a phone and a laptop, then screenshots what it built next to Figma's render and fixes what's off.",
-    inside: "a 9-step checklist, a script that matches Figma values to tokens, a script that compares screenshots, and notes on responsive layout, states and accessibility.",
+    name: "build-from-figma",
+    title: "Build from Figma",
+    what: "I design in Figma and build with Claude, and the handoff was always where it went wrong: hex values copied from the frame, a layout that worked at one width, no idea what happens when a list is empty. This one reads the frame, matches every value in it to a token and tells me which have no match, works out the other widths and the states I didn't draw, then screenshots what it built next to Figma's render and fixes what's off. It only does the part that involves a frame. How to build on obvious once the frame is read belongs to Keep it obvious.",
+    inside: "a 9-step checklist, a script that matches Figma values to tokens, a script that compares screenshots, and notes on responsive layout and the states a frame can't show.",
     used: "Any app on obvious, with Figma's MCP server",
   },
   {
-    name: "design-system-guardian",
-    title: "Design system guardian",
-    what: "Keeps new screens made from obvious. Before it writes any CSS it finds the app's theme and reaches for a token or a component that already exists. It runs my audit before and after, and every value that goes around the system is either swapped for its token or written down with a measured reason. The first time I ran it, it found an app passing its own audit at 0 that the current audit put at 52.",
-    inside: "a checklist, the order to build from, the audit read line by line, rules for exceptions and budgets, when something belongs in obvious itself, and 2 scripts: one reads an app's setup, one finds the nearest token for a value.",
+    name: "keep-it-obvious",
+    title: "Keep it obvious",
+    what: "Keeps screens made from obvious, and holds my design rules: no monospace, no eyebrows, a theme's 2 faces and nothing else. Before it writes any CSS it finds the app's theme and reaches for a token or a component that already exists. It runs my audit before and after, and every value that goes around the system is either swapped for its token or written down with a measured reason. The first time I ran it, it found an app passing its own audit at 0 that the current audit put at 52. It checks what a screen is made of. Whether the screen is any good is Crit's job.",
+    inside: "a checklist, the order to build from, my design rules as checks, the audit read line by line, rules for exceptions and budgets, when something belongs in obvious itself, and 2 scripts: one reads an app's setup, one finds the nearest token for a value.",
     used: "Every app on obvious",
   },
   {
-    name: "a11y-review",
-    title: "Accessibility review",
-    what: "Checks a page against WCAG 2.2 AA the way a decent tester would. Automated tools find some of the problems and none of the judgement calls, so after the measured pass it goes through with a keyboard, a narrow screen, bigger text spacing and the screen reader's view, and checks dialogs and menus against how they're meant to behave. It throws out what the tools got wrong and tells me who each problem stops.",
-    inside: "a measured pass script, the manual checks for WCAG 2.2 AA including everything new in 2.2, the ARIA patterns for common widgets, severity rules, known false positives and a report template.",
-    used: "Before a new screen, form or flow ships",
+    name: "better-motion",
+    title: "Better motion",
+    what: "My Better Motion guide. Movement is the loudest thing on a screen, so every animation decides what gets looked at first. This gives each screen one hero moment that plays once a visit, lets everything else fade in place, and checks nothing moves for someone who's asked for less motion. It can audit the motion in an app and say what to cut. Anything about animation lives here, and the other skills send it over.",
+    inside: "the 4 jobs motion does, a 5-level ladder of how loud each move is, 11 guidelines with a test for each, choreography, an audit template, fixes for motion that feels busy or slow, and the research behind it.",
+    used: "Any app or prototype that moves",
   },
   {
-    name: "design-critique",
-    title: "Design critique",
-    what: "Feedback the way a good design lead gives it in a crit. It writes down what the screen is for and who it's for first, and says when it's guessing. Then it opens the app at phone and desktop width, clicks through the flow and makes the empty, loading and error states appear. Findings are ranked by how much they get in the way of the task, with what's working and plain taste kept separate.",
-    inside: "a goal-first procedure, 12 things to look at tied to obvious's tokens, a screenshot script, ways to make every state appear, and Nielsen's severity scale.",
-    used: "Any screen, flow or prototype",
+    name: "write-like-trev",
+    title: "Write like Trev",
+    what: "How I sound. It has real lines of mine, the words and sentence shapes I won't have, and a ranked list of what gives machine writing away, with a script that flags the mechanical ones. It's for anything that goes out under my name: a README, a post, a case study, a commit, this page. In an app it sets the tone, and Words on screen decides what each string has to say.",
+    inside: "my voice with examples, rules for words, sentences and punctuation, the AI tells ranked worst first, my UK spelling and style calls, 16 before and afters, and the checking script.",
+    used: "Anything with my name on it",
   },
   {
-    name: "ux-writing",
-    title: "UX writing",
-    what: "Content design with no voice of its own, so it uses whatever voice guide a product already has. It covers what goes on a button, how an error says what went wrong and how to fix it, when a confirm dialog earns its place, alt text and labels that work with a screen reader, and copy that survives translation. A script pulls every string out of an app so the copy can be read without opening the code.",
+    name: "words-on-screen",
+    title: "Words on screen",
+    what: "What a button, an error or an empty state has to say. It covers how an error tells you what went wrong and how to fix it, when a confirm dialog earns its place, alt text and labels that work with a screen reader, and copy that survives translation. A script pulls every string out of an app so the copy can be read without opening the code. It has no voice of its own, so it borrows the product's. In my apps that's Write like Trev.",
     inside: "patterns for every common interface string, readability research, accessibility text, inclusive language, writing for translation, a term list and the string-finding script.",
     used: "Any app with words on screen",
   },
   {
-    name: "site-review",
-    title: "Site review",
-    what: "A security and legal check by something that didn't build the site. Claude wrote my apps, so I don't want Claude marking its own homework: this one ignores what the notes and comments say is safe and reads the code, the database rules and what the live site sends back. It only reports what it can prove, with the file or the request that shows it, and keeps the rest under couldn't confirm. Live checks only look; anything that needs an attack is tried on a local copy.",
-    inside: "the 20 common ways sites like mine get hacked, the legal ones (cookies, Google Fonts, children, marketing email, subscriptions, uploads), a check for each stack I use, and a scanning script that needs nothing installed.",
-    used: "Before launch, and on any app with sign-in or a database",
+    name: "crit",
+    title: "Crit",
+    what: "Feedback the way a good design lead gives it in a crit. It asks one thing: does this screen do its job for the person it's for? It writes down what the screen is for first, and says when it's guessing. Then it opens the app at phone and desktop width, clicks through the flow and makes the empty, loading and error states appear. Findings are ranked by how much they get in the way of the task, with what's working and plain taste kept separate. It looks across everything and hands the measuring on: contrast to Works for everyone, animation to Better motion, values that go around the system to Keep it obvious.",
+    inside: "a goal-first procedure, 12 things to look at, a screenshot script, ways to make every state appear, and Nielsen's severity scale.",
+    used: "Any screen, flow or prototype",
   },
   {
-    name: "motion-hierarchy",
-    title: "Motion",
-    what: "My Better Motion guide. Movement is the loudest thing on a screen, so every animation decides what gets looked at first. This gives each screen one hero moment that plays once a visit, lets everything else fade in place, and checks nothing moves for someone who's asked for less motion. It can audit the motion in an app and say what to cut.",
-    inside: "the 4 jobs motion does, a 5-level ladder of how loud each move is, 11 guidelines with a test for each, choreography, an audit template, fixes for motion that feels busy or slow, and the research behind it.",
-    used: "Any app or prototype that moves",
+    name: "works-for-everyone",
+    title: "Works for everyone",
+    what: "The accessibility review. It checks a finished page against WCAG 2.2 AA the way a decent tester would. Automated tools find some of the problems and none of the judgement calls, so after the measured pass it goes through with a keyboard, a narrow screen, bigger text spacing and the screen reader's view, and checks dialogs and menus against how they're meant to behave. It throws out what the tools got wrong and tells me who each problem stops. It doesn't fix anything. Engineer does that, from the same rules it builds by.",
+    inside: "a measured pass script, the manual checks for WCAG 2.2 AA including everything new in 2.2, the ARIA patterns for common widgets, severity rules, known false positives and a report template.",
+    used: "Before a new screen, form or flow ships",
+  },
+  {
+    name: "is-it-safe",
+    title: "Is it safe?",
+    what: "A security and legal check by something that didn't build the site. Claude wrote my apps, so I don't want Claude marking its own homework: this one ignores what the notes and comments say is safe and reads the code, the database rules and what the live site sends back. It only reports what it can prove, with the file or the request that shows it, and keeps the rest under couldn't confirm. Live checks only look; anything that needs an attack is tried on a local copy. It finds the holes and leaves the fixing to Engineer.",
+    inside: "the 20 common ways sites like mine get hacked, the legal ones (cookies, Google Fonts, children, marketing email, subscriptions, uploads), a check for each stack I use, and a scanning script that needs nothing installed.",
+    used: "Before launch, and on any app with sign-in or a database",
   },
 ];
 
@@ -983,7 +992,7 @@ ${section(
     title: "Claude skills",
     description: "The instructions I've written for Claude so the code it writes for my apps holds up.",
     body: `
-${head("Claude skills", "I can design but I can't code. These are the instructions I've written for Claude so what it builds for me holds up: the engineering, the handoff from Figma, the design system, accessibility, critique, security and the words. Every rule in them points to where it came from. They're set up for my own projects, so the downloads are locked.")}
+${head("Claude skills", "I can design but I can't code. These are the instructions I've written for Claude so what it builds for me holds up. There are 9, and each has one job: 1 builds, 3 say how to build (from Figma, on my design system, with motion), 2 look after the words, and 3 review what got built. Every rule in them points to where it came from. They're set up for my own projects, so the downloads are locked.")}
 <ul class="skill-list">${SKILLS.map(
       (s) => `<li class="skill">
   <h2 class="skill-name">${esc(s.title)}</h2>
@@ -998,7 +1007,7 @@ ${head("Claude skills", "I can design but I can't code. These are the instructio
     ).join("")}</ul>
 ${section(
   "Asking for a copy",
-  `<p>Ask me and I'll talk you through them. Figma to code is the one I'd start with.</p>`,
+  `<p>Ask me and I'll talk you through them. Build from Figma is the one I'd start with.</p>`,
 )}`,
   });
 

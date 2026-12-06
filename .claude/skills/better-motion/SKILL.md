@@ -1,9 +1,9 @@
 ---
-name: motion-hierarchy
-description: Design, build, review or fix motion in an app or prototype by treating motion as the loudest layer of the visual hierarchy. Use whenever someone adds, choreographs, critiques or tunes animation or transitions (entrances, page, sheet and modal transitions, list staggers, press feedback, loading, chart and number animation, celebration moments) in React and Framer Motion, CSS, SwiftUI, Figma, ProtoPie or Origami. Also use when someone asks why a screen feels busy, sluggish or cheap, asks to make it feel more polished, or asks for a motion audit. Trev Morris's Better Motion guide, grounded in Susan Weinschenk's psychology of attention and V. Head's practice of purposeful motion.
+name: better-motion
+description: Trev Morris's Better Motion guide, and the one place the rules for animation live. Treats motion as the loudest layer of the visual hierarchy, so every animation is a decision about what gets looked at first. Use whenever someone adds, choreographs or tunes animation or transitions (entrances, page, sheet and modal transitions, list staggers, press feedback, loading, chart and number animation, celebration moments) in React and Framer Motion, CSS, SwiftUI, Figma, ProtoPie or Origami, asks for a motion audit, or says the motion feels busy, sluggish, cheap, janky or annoying. Gives each moment one hero that plays once a visit, sets what may move, how far, how long and on which curve, and checks nothing moves for someone who's asked for less motion. Grounded in Susan Weinschenk's psychology of attention and V. Head's practice of purposeful motion. Layout, type and colour hierarchy on a still screen is crit's job.
 ---
 
-# Motion hierarchy
+# Better motion
 
 People can't ignore movement. The eye's periphery exists to notice it, so whatever moves
 first and most is what gets looked at, ahead of size, weight, colour and contrast. That
@@ -29,7 +29,9 @@ The sources behind this guide:
   personality. Treat motion as a system and design it in from the start.
 - **Nielsen Norman Group** (Harley, *Animation for Attention and Comprehension*): a change of
   position grabs attention faster than a fade, self-propelled motion pulls hardest, repetition
-  annoys, and feedback should start within 0.1s.
+  annoys, and feedback should start within 0.1s. Also Laubheimer, *Executing UX Animations:
+  Duration and Motion Characteristics*: about 100ms for simple feedback, 200 to 300ms for bigger
+  changes, 400ms only for large moves, entrances slightly longer than exits.
 
 What it comes down to:
 
@@ -270,6 +272,22 @@ or connect (move it with its source).
   motion. People feel motion more than they read it, so prototype the version you'd ship.
 - **Match the reference recording.** Motion values exported from design tools often don't port
   literally.
+
+## Where this guide stops
+
+Every other skill sends motion here, so the rules above aren't repeated anywhere else. What the
+others keep:
+
+- `keep-it-obvious`: the timing and easing come from obvious's tokens, and the audit flags a
+  literal duration or curve.
+- The engineer skill: motion is our own code, written on the tokens and never taken from
+  transitions.dev.
+- `works-for-everyone`: the WCAG checks on motion (pause, stop, hide; no flashing) and whether
+  reduced motion is honoured on the page under review.
+- `crit`: whether the motion helped or got in the way of the task, judged from the screen.
+- `build-from-figma`: reading a prototype's transitions out of a frame.
+
+This skill used to be called `motion-hierarchy`.
 
 ## In a project
 

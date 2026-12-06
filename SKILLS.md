@@ -12,17 +12,39 @@ These live here in `.claude/skills/`, and this is the copy to change. `scripts/s
 copies them into an app's `.claude/skills/`, and the `engineer` skill tells an agent to run it
 whenever it works in a repo, so the apps catch up on their own.
 
-| Skill | What it's for |
+Each one has one job, and the rules for that job live in that skill and nowhere else. Where a
+job stops, the skill names the one that picks it up.
+
+| Skill | Its one job | Where it hands over |
+|---|---|---|
+| [`engineer`](.claude/skills/engineer/SKILL.md) | Building, testing and shipping in any of my repos, and reporting back to me. Start here | It doesn't review. For a whole-repo health check it runs the 3 reviews below and gives one list |
+| [`build-from-figma`](.claude/skills/build-from-figma/SKILL.md) | Getting from a Figma frame to a screen: mapping its values to tokens, the widths and states it doesn't show, and comparing the build with the frame | Builds by `keep-it-obvious`'s ladder and audit |
+| [`keep-it-obvious`](.claude/skills/keep-it-obvious/SKILL.md) | UI in an app on obvious stays made from obvious. Holds my design rules, the audit and its exceptions, and when something belongs in obvious itself | Whether the screen is any good: `crit`. Animation: `better-motion` |
+| [`better-motion`](.claude/skills/better-motion/SKILL.md) | Any animation: designing it, auditing it, or fixing motion that feels busy, slow or cheap | Timing values come from obvious's tokens |
+| [`write-like-trev`](.claude/skills/write-like-trev/SKILL.md) | How I sound, for anything that goes out under my name: READMEs, PRs, commits, posts, case studies, and the tone of the words in my apps | What an interface string has to say: `words-on-screen` |
+| [`words-on-screen`](.claude/skills/words-on-screen/SKILL.md) | What a button, error, empty state or alt text has to say, and a review of every string in an app | How it sounds: the product's voice guide, which in my apps is `write-like-trev` |
+| [`crit`](.claude/skills/crit/SKILL.md) | A review: does this screen or flow do its job for the person it's for | Measuring contrast and targets: `works-for-everyone`. A motion audit: `better-motion`. Values off the system: `keep-it-obvious` |
+| [`works-for-everyone`](.claude/skills/works-for-everyone/SKILL.md) | A review: a finished page or flow against WCAG 2.2 AA | Fixing: `engineer`, by its accessibility standard. Rewording a name or an error: `words-on-screen` |
+| [`is-it-safe`](.claude/skills/is-it-safe/SKILL.md) | A review: security holes and legal risk in a repo and its live site, by something that didn't build it | Fixing: `engineer`, by its security standard |
+
+The 3 reviews find what's wrong and don't fix it. `engineer`'s standards say how to build so
+they come back clean.
+
+### Old names
+
+On 6 Dec 2026 I renamed 7 of these. The next `sync-skills.mjs` run removes the old folder from an
+app (they're in its `RETIRED` list), but anything an app's own `CLAUDE.md` says about a skill by
+its old name needs changing by hand.
+
+| Was | Now |
 |---|---|
-| [`engineer`](.claude/skills/engineer/SKILL.md) | Working as the senior engineer on any of my repos: checks, testing, security, data, front end, accessibility, design system, and how to report back to me. Start here |
-| [`write-like-trev`](.claude/skills/write-like-trev/SKILL.md) | Any words that go out under my name: UI copy, READMEs, PRs, commits, case studies |
-| [`ux-writing`](.claude/skills/ux-writing/SKILL.md) | Interface copy: buttons, errors, empty states, confirmations, accessible names, and a script that pulls every string out of an app |
-| [`design-system-guardian`](.claude/skills/design-system-guardian/SKILL.md) | Building or reviewing UI in an app on obvious, and running the audit |
-| [`figma-to-code`](.claude/skills/figma-to-code/SKILL.md) | Building a screen from a Figma frame with obvious's tokens and components |
-| [`motion-hierarchy`](.claude/skills/motion-hierarchy/SKILL.md) | Any animation: designing it, auditing it, or fixing motion that feels busy, slow or cheap |
-| [`a11y-review`](.claude/skills/a11y-review/SKILL.md) | Checking a page or flow against WCAG 2.2 AA |
-| [`design-critique`](.claude/skills/design-critique/SKILL.md) | A crit of a screen, flow or prototype |
-| [`site-review`](.claude/skills/site-review/SKILL.md) | A security and legal review of a repo and its live site |
+| `figma-to-code` | `build-from-figma` |
+| `design-system-guardian` | `keep-it-obvious` |
+| `motion-hierarchy` | `better-motion` |
+| `ux-writing` | `words-on-screen` |
+| `design-critique` | `crit` |
+| `a11y-review` | `works-for-everyone` |
+| `site-review` | `is-it-safe` |
 
 ## In one app only
 
@@ -45,3 +67,7 @@ stay in that app.
 - A skill for one project goes in that repo's `.claude/skills/` and gets a line in the second
   table.
 - Change a shared skill here, never in an app's copy. The next sync overwrites the copy.
+- Before adding a rule to a skill, check the table above for who owns that job. If another skill
+  owns it, put the rule there and point to it.
+- To rename or drop a shared skill, take it out of `SKILLS` and add the old name to `RETIRED` in
+  `scripts/sync-skills.mjs`, so apps lose the old folder on their next sync.

@@ -14,7 +14,7 @@ All read on 2026-10-18.
 | `src/primitives.json`, `src/themes/*.json` | Token names and values, radius maths from the base, density, the shadow-colour mistake recorded in the `shadow` comment |
 | `src/components/*.css`, `registry/obvious/*.css`, `registry.json` | Component classes and knobs, where registry knobs are declared |
 | `test/components.test.mjs`, `test/audit-ds.test.mjs` | Components read only tokens, knobs or fallbacks; no mono or letter-spacing in components; audit behaviour |
-| `.claude/skills/engineer/` (`SKILL.md`, `references/standards/design.md`, `scripts/scan.mjs`) | The design checklist this skill points to rather than repeats; pattern scan for arrows, hover lift, middle dots |
+| `.claude/skills/engineer/` (`SKILL.md`, `references/standards/design.md`, `scripts/scan.mjs`) | The design checklist, which lived in `design.md` until 6 Dec 2026 and is now this skill's `rules.md`; pattern scan for arrows, hover lift, middle dots |
 
 Audits run while writing this: obvious itself (113 against a budget of 113),
 two apps that use obvious through `ds/` (11 and 52 with obvious's script;

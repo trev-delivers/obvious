@@ -89,7 +89,9 @@ Principles: obvious's design rules (its CLAUDE.md), type roles in
 - WCAG 2.2 AA: text 4.5:1, large text (24px, or 18.66px bold) 3:1. UI
   parts that carry meaning (input borders, focus rings, icons, chart marks)
   3:1 against what's next to them. The script's contrast list is
-  approximate and skips images and gradients; confirm on the screenshot.
+  approximate and skips images and gradients; confirm on the screenshot,
+  and send anything close to `works-for-everyone` to be measured with the
+  real values.
 - Colour never the only signal. Errors, selected states, status and links
   in text need a second cue (an icon, weight, underline, words).
 - The accent means "you can act on this". Decorative use of the accent
@@ -117,11 +119,9 @@ Use of Color.
   `--ds-radius-base`), shadows from `--ds-shadow-*`, focus ring from
   base.css (2px, offset 3px, accent colour). A restyled or missing focus
   ring is a finding.
-- None of the generated-site furniture from obvious's CLAUDE.md: gradient
-  text and washes, pill badges above headings, glows and blobs, a coloured
-  stripe down a card, 01/02/03 on things that aren't steps, hover lift on
-  every card, fade-up on every section, emoji or icons in coloured squares,
-  arrows tacked onto links, middle-dot metadata strings. Check
+- None of the generated-site furniture (gradient text, pill badges above
+  headings, glows, a stripe down a card, hover lift on every card and the
+  rest). The full list is `keep-it-obvious`'s `references/rules.md`. Check
   `.ds-audit.json` for agreed exceptions first.
 - Platform: on phones, people expect a back gesture and button that works,
   primary navigation at the bottom or behind a clearly labelled menu, and
@@ -222,23 +222,28 @@ Target Size (Minimum), 2.4.7 Focus Visible, 2.4.11 Focus Not Obscured
 
 ## 10. Motion
 
-- Motion explains a change: something appeared, moved, was saved, came
-  from somewhere. Motion that only decorates is a finding when it delays
-  the task.
-- Durations from `--ds-duration-*` (100, 150, 250, 400, 700, 900ms). Small
-  feedback around 100ms; panels and sheets 200 to 300ms; over 400ms only
-  for big moves across large screens. Too long is far more common than too
-  short.
-- Easing from `--ds-ease-*`: `out` for things arriving, `in` for things
-  leaving. Entrances slightly longer than exits. No linear movement.
-- The more often an animation is seen, the shorter it should be.
+`better-motion` owns the rules for motion (what may move, how far, how long,
+on which curve). In a crit, only ask what the motion does to the task:
+
+- Does the thing that moves first and most match the thing that matters
+  most on the screen? Motion that pulls the eye elsewhere is a hierarchy
+  finding.
+- Does every movement explain a change (something appeared, moved, was
+  saved, came from somewhere)? Motion that only decorates is a finding
+  when it delays the task.
+- Does anything make the person wait, or replay every time they come back?
+  A yardstick for "too slow": about 100ms for small feedback, 200 to 300ms
+  for panels and sheets, over 400ms only for big moves across large
+  screens, and shorter the more often it's seen. Too long is far more
+  common than too short.
 - With `--reduced-motion`, movement goes and the content still appears.
   Compare the two capture runs: a page that's blank or half-faded with
   reduced motion is a Blocks finding.
-- For timing detail, hand off to `transitions-polish`.
+- Stills can't show timing. For durations, curves and choreography, hand
+  off to `better-motion`'s audit and say so under "Not reviewed".
 
-Principles: NN/g on animation duration, WCAG 2.3.3 Animation from
-Interactions (AAA, and obvious's base.css already honours
+Principles: NN/g on animation duration, WCAG 2.3.3
+Animation from Interactions (AAA, and obvious's base.css already honours
 `prefers-reduced-motion`).
 
 ## 11. Content
@@ -250,8 +255,8 @@ Interactions (AAA, and obvious's base.css already honours
 - Nothing invented: no placeholder lorem, fake numbers or made-up
   testimonials in something about to ship.
 - For Trev's projects, words follow `write-like-trev` (UK spelling,
-  numerals, no em dashes). Note copy problems in the crit; rewriting is
-  that skill's job.
+  numerals, no em dashes). Note copy problems in the crit. What each kind
+  of string should say is `words-on-screen`'s job, and so is the rewrite.
 
 Principles: match between the system and the real world (2), aesthetic and
 minimalist design (8).
@@ -276,18 +281,8 @@ Principles: WCAG 1.4.10 Reflow, Gestalt proximity.
 
 ## 13. Obvious's tokens at a glance
 
-From `src/primitives.json` (same in every app) and `src/themes/*.json`
-(per app):
-
-| Kind | Tokens |
-|---|---|
-| Space | `--ds-space-3xs` 2 to `--ds-space-5xl` 128px; fluid `--ds-space-fluid-s|m|l|xl` |
-| Width | `--ds-gutter`, `--ds-measure` 68ch, `--ds-container` 1140px |
-| Type roles | `--ds-type-{h1,h2,h3,lead,body,ui,label}-{size,leading,tracking,weight}` |
-| Faces | `--ds-font-display`, `--ds-font-sans` (theme) |
-| Colour | `--ds-color-{bg,bg-alt,surface,surface-raised,border,text,text-dim,text-muted,accent,accent-contrast,success,warning,danger,info}` (theme) |
-| Radius | `--ds-radius-{xs,sm,md,lg,xl,full}` from the theme's `--ds-radius-base` |
-| Controls | `--ds-control-height-{sm,md,lg}` times `--ds-density`; `--ds-control-tap-min` 44px |
-| Motion | `--ds-duration-{instant,fast,base,slow,slower,slowest}`, `--ds-ease-{out,in,in-out,spring}` |
-| Focus | `--ds-focus-width` 2px, `--ds-focus-offset` 3px, accent colour |
-| Layers | `--ds-z-{base,raised,sticky,nav,overlay,modal,toast}` |
+The scale steps a crit judges against are in lenses 2 and 3 above. The full
+catalogue (which token for which job, the components and their knobs) is
+`keep-it-obvious`'s `references/building.md`, built from obvious's
+`src/primitives.json` and `src/themes/*.json`. Token values are in the
+app's `ds/js/tokens.json`.

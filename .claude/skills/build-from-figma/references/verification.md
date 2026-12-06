@@ -80,7 +80,7 @@ await browser.close();
 ## Compare
 
 ```sh
-node /path/to/obvious/.claude/skills/figma-to-code/scripts/compare-png.mjs figma.png built.png --diff diff.png
+node /path/to/obvious/.claude/skills/build-from-figma/scripts/compare-png.mjs figma.png built.png --diff diff.png
 ```
 
 It prints the share of pixels that differ, the bands of rows where they

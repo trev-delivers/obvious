@@ -97,6 +97,11 @@ if (self) {
     const diff = differences(join(obvious, ".claude", "skills", name), join(repo, ".claude", "skills", name));
     if (diff.length) stale.push(`${name}: ${diff.length === 1 ? diff[0] : `${diff.length} files differ`}`);
   }
+  /* A skill obvious renamed or dropped: the sync removes its old folder. */
+  const retired = [...(src.match(/RETIRED = \[([\s\S]*?)\]/)?.[1] ?? "").matchAll(/"([\w-]+)"/g)].map((m) => m[1]);
+  for (const name of retired) {
+    if (existsSync(join(repo, ".claude", "skills", name))) stale.push(`${name}: retired, and its folder is still here`);
+  }
   add(stale.length ? "FAIL" : "ok", "copies", stale.length ? "Shared skills are out of date. Run node scripts/sync-skills.mjs" : `All ${names.length} shared skills match obvious`, stale);
 }
 

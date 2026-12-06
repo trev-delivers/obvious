@@ -1,9 +1,9 @@
 ---
-name: design-system-guardian
-description: Keeps apps that use the obvious design system built from it. Finds the app's theme and its ds/ folder or npm pin, reaches for tokens, type roles, ob-* components and registry items before writing any CSS, applies obvious's design rules, runs obvious's audit (audit-ds.mjs with --detail, --max and .ds-audit.json) and the ds/ sync check, and either fixes a value that goes around the system or records a measured exception. Also decides when a new token or component belongs in obvious itself and how to propose it safely. Use whenever you style, build or review UI in an app that has a ds/ folder, an obvious dependency or a .ds-audit.json, when the audit number goes up or CI fails on ds:audit or ds:check, and when someone asks for a design system check, "is this on-system", "why is this hard-coded", adding a token, adding a component, or changing a theme.
+name: keep-it-obvious
+description: Keeps apps that use the obvious design system built from it, and owns obvious's design rules. Finds the app's theme and its ds/ folder or npm pin, reaches for tokens, type roles, ob-* components and registry items before writing any CSS, checks the rules (no monospace, no eyebrows, the theme's 2 faces, none of the generated-site furniture), runs obvious's audit (audit-ds.mjs, --max, .ds-audit.json), and either swaps a value that goes around the system for its token or records a measured exception. Also decides when a new token or component belongs in obvious itself. Use whenever you write or change CSS, markup or components in an app that has a ds/ folder, an obvious dependency or a .ds-audit.json, when the audit number goes up or ds:audit fails, and for a design system check, "is this on-system", "why is this hard-coded", "which token", adding a token or component, or changing a theme. Starting from a Figma frame is build-from-figma. Whether the screen works for the person is crit.
 ---
 
-# Design system guardian
+# Keep it obvious
 
 obvious is the design system. Every app that takes it should look like it
 came from the same hands, and the only way that stays true is if new work
@@ -11,13 +11,22 @@ is built out of what obvious already has. This skill is the procedure for
 doing that, proving it, and handling the cases where obvious doesn't have
 what's needed.
 
-The rules themselves live in obvious's `CLAUDE.md` under "Design rules for
-every app that uses this". The engineer skill's
-`references/standards/design.md` turns them into a checklist. Read that; this
-skill doesn't repeat it. This one covers the obvious-specific how.
+This skill owns obvious's design rules for every other skill.
+[references/rules.md](references/rules.md) has them as checks, with what
+catches each one. `build-from-figma`, `crit`, `words-on-screen` and the
+engineer skill point there.
+
+Where this skill stops: it judges whether the UI is made from the system.
+Whether the screen does its job for the person is `crit`. Starting from a
+Figma frame is `build-from-figma`, which then builds by the ladder below.
+What should animate is `better-motion`; this skill only says the timing
+comes from tokens. Whether the repo's `ds/`, copied scripts and skills are
+current is the engineer skill's `connected.mjs`.
+
+This skill used to be called `design-system-guardian`.
 
 `<obvious>` below means the obvious checkout (this skill sits inside it at
-`.claude/skills/design-system-guardian/`). `<app>` is the app's folder.
+`.claude/skills/keep-it-obvious/`). `<app>` is the app's folder.
 
 ## Workflow
 
@@ -39,7 +48,7 @@ Design system pass:
 ### 1. Locate
 
 ```sh
-node <obvious>/.claude/skills/design-system-guardian/scripts/ds-context.mjs <app>
+node <obvious>/.claude/skills/keep-it-obvious/scripts/ds-context.mjs <app>
 ```
 
 It reads the app (read only) and prints how it takes obvious (`ds/` with the
@@ -102,23 +111,11 @@ Tailwind and JS bridges, and how to retune without forking are in
 
 The audit counts literals and a few banned patterns. It does not see
 spacing, line height, weight, layout or most of the "generated-site
-furniture" list. After building, check by eye and by search:
-
-- Spacing is on the scale (`--ds-space-*`, `--ds-space-fluid-*`,
-  `--ds-gutter`). The audit doesn't flag `padding: 13px`; you should.
-- Headings use `--ds-font-display`, everything else `--ds-font-sans`.
-- Figures use `font-variant-numeric: tabular-nums` in the text face.
-- Labels are sentence case on the `label` role with no tracking. Positive
-  tracking tokens (`--ds-tracking-wide`, `-wider`) are for real acronyms in
-  capitals and nothing else.
-- None of the furniture list in obvious's `CLAUDE.md` (pill above a heading,
-  glow, stripe down a card, hover lift on every card, arrows on links,
-  middle-dot metadata and the rest).
-- Controls are at least `--ds-control-tap-min` (44px) to tap.
-
-`node <obvious>/.claude/skills/engineer/scripts/scan.mjs <app>` finds some of
-these by pattern (arrows on links, hover lift, middle dots). Treat its hits
-as leads to check.
+furniture" list. After building, go through every check in
+[references/rules.md](references/rules.md) by eye and by search. Its table
+says which ones the audit and `scan.mjs` catch and which only you will.
+Spacing is the usual miss: the audit doesn't flag `padding: 13px`; you
+should.
 
 ### 5 and 6. Re-audit, then fix or record
 
@@ -126,7 +123,7 @@ Run step 2 again. The total must not go up. For every new finding:
 
 1. Ask what it is:
    ```sh
-   node <obvious>/.claude/skills/design-system-guardian/scripts/ds-nearest.mjs <app> 26px 300ms "#E8E9E5"
+   node <obvious>/.claude/skills/keep-it-obvious/scripts/ds-nearest.mjs <app> 26px 300ms "#E8E9E5"
    ```
    It works out each token's value in the app's theme (radius from its base,
    control sizes from its density) and says which matches exactly or how far
@@ -154,7 +151,8 @@ node scripts/sync-ds.mjs --check
 It proves `ds/` is an untouched copy of the commit in `ds/.version` and says
 how far behind `main` it is. It needs network access to clone obvious.
 Never edit anything in `ds/`: the next sync deletes it. For an npm app, read
-the pinned commit in `package.json`.
+the pinned commit in `package.json`. Bringing `ds/`, the copied scripts and
+the skills up to date is the engineer skill's job ("Connected to obvious").
 
 Then run the app's own `npm run check` (or `sh scripts/check.sh`, whatever
 its CLAUDE.md says). Don't call it done if a check didn't run; say which.
