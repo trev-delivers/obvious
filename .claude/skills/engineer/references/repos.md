@@ -27,7 +27,6 @@ opens its pull requests.
 |---|---|---|
 | `opendoorperformance` | A client's business site. The owner isn't technical and publishing goes through Trev. | Lint, tsc and build gate. Honeypot and length limits on the enquiry form. Saves to the database before sending email. The handover doc for a non-technical owner. |
 | `brookwood-village` | Village community site with its own voice (`write-like-brookwood-news`). | `docs/security.md` in plain English. Strict headers. Form handler checks origin, strips CRLF, checks file types by content. Contrast ratios next to the tokens. |
-| `brookwood-hunt` | Built for people outside the family; takes primitives only. | RLS on every table in `supabase/setup.sql`. `.ds-audit.json` notes with measured reasons. |
 
 Never branch, commit, push, migrate or deploy in these.
 
@@ -165,6 +164,25 @@ the skills (`.claude/no-shared-skills`). Never copy skills into it.
   scaled to fit, so line breaks match on every screen (17 Oct 2026: CI's
   hinted fonts broke the rag differently at each width).
 - **Open issues:** none known.
+
+## brookwood-hunt
+
+The Brookwood Christmas Hunt: an anagram trail round the village, used by
+people outside the family. Theme `parchment`, takes obvious's primitives.
+Open to changes like Trev's other sites since 6 Dec 2026 (it was read only
+before).
+
+- **Ships:** PR to `main`, merge, Vercel deploys `main`.
+- **Checks:** there's no `npm run check` or test suite yet. Run the
+  typecheck, `npm run build` and `ds:audit` (31 on 6 Dec 2026), then open the
+  production build at 390 and 1280 wide and play a solve, a return visit
+  and reduced motion.
+- **Danger zones:** it's live for the village, so a broken page is public.
+  `supabase/setup.sql` has RLS on every table: never run SQL against the
+  live database without Trev's yes. Motion follows better-motion; the intro
+  drawing and the stamp are the 2 moments he chose to keep big.
+- **Worth copying:** that RLS setup, and the `.ds-audit.json` notes with
+  measured reasons.
 
 ## ground-frames-register
 
