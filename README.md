@@ -105,10 +105,10 @@ node scripts/sync-ds.mjs --latest    # also fail if ds/ is behind main
 DS_LOCAL=../obvious node scripts/sync-ds.mjs   # against a local checkout
 ```
 
-The skills every repo should have, `engineer` and `write-like-trev`, live
-here in `.claude/skills/`. `scripts/sync-skills.mjs` copies them into an
-app's `.claude/skills/` the same way, and leaves any skills of the app's
-own alone:
+The skills every repo should have live here in `.claude/skills/`, and
+[SKILLS.md](SKILLS.md) lists them with the ones that live in one app.
+`scripts/sync-skills.mjs` copies them into an app's `.claude/skills/` the
+same way, and leaves any skills of the app's own alone:
 
 ```sh
 node scripts/sync-skills.mjs           # pull main into .claude/skills/
