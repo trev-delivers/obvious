@@ -88,13 +88,14 @@ touches:
 | Anything a person interacts with | `accessibility.md` |
 | Anything a person sees | `design.md` |
 
-Route to the specialist skills; don't redo their work:
+Route to the specialist skills; don't redo their work. obvious's `SKILLS.md`
+lists every one:
 
 - Words on screen, READMEs, commits, PRs: `write-like-trev`. Portfolio copy:
   `write-portfolio` too. Patterns for errors, empty states, labels and alt
   text: `ux-writing`.
-- Motion: obvious's components and registry first. New motion is written
-  by hand on the tokens. Never copy transitions.dev.
+- Motion: `motion-hierarchy`. obvious's components and registry first; new
+  motion is written by hand on the tokens. Never copy transitions.dev.
 - Design system tokens and rules: `design-system-guardian`, which runs
   obvious's audit (`node scripts/audit-ds.mjs <app>` from the obvious repo).
 - Building from a Figma frame: `figma-to-code`.

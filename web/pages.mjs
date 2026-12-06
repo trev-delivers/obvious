@@ -370,6 +370,13 @@ const SKILLS = [
     inside: "the 20 common ways sites like mine get hacked, the legal ones (cookies, Google Fonts, children, marketing email, subscriptions, uploads), a check for each stack I use, and a scanning script that needs nothing installed.",
     used: "Before launch, and on any app with sign-in or a database",
   },
+  {
+    name: "motion-hierarchy",
+    title: "Motion",
+    what: "My Better Motion guide. Movement is the loudest thing on a screen, so every animation decides what gets looked at first. This gives each screen one hero moment that plays once a visit, lets everything else fade in place, and checks nothing moves for someone who's asked for less motion. It can audit the motion in an app and say what to cut.",
+    inside: "the 4 jobs motion does, a 5-level ladder of how loud each move is, 11 guidelines with a test for each, choreography, an audit template, fixes for motion that feels busy or slow, and the research behind it.",
+    used: "Any app or prototype that moves",
+  },
 ];
 
 const PADLOCK = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>`;

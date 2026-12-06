@@ -5,7 +5,8 @@
  * obvious keeps the master copy of the skills every repo should have: how
  * to work as the engineer on Trev's projects, how to write like him, and the
  * design skills (design system, Figma to code, accessibility, critique, UX
- * writing) and the security and legal review.
+ * writing, motion) and the security and legal review.
+ * SKILLS.md lists every skill, these and the ones that live in one app.
  * Each app keeps a copy of this script at scripts/sync-skills.mjs, the same
  * way it keeps sync-ds.mjs.
  *
@@ -32,6 +33,7 @@ export const SKILLS = [
   "design-critique",
   "ux-writing",
   "site-review",
+  "motion-hierarchy",
 ];
 
 const REPO = process.env.DS_REPO ?? "https://github.com/trev-delivers/obvious.git";
